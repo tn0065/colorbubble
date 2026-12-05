@@ -1,5 +1,5 @@
 // 離線快取：更新遊戲時，把 VERSION 數字加 1，玩家下次連網打開就會換成新版
-const VERSION = "bubble-pop-v2";
+const VERSION = "bubble-pop-v3";
 const FILES = ["./", "index.html", "manifest.json", "icon-192.png", "icon-512.png", "apple-touch-icon.png"];
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));

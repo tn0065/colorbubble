@@ -166,6 +166,20 @@
   .zap { position: absolute; left: 0; top: 0; z-index: 7; pointer-events: none; overflow: visible; }
   .zap line { stroke-linecap: round; animation: zap .75s ease-out forwards; }
   @keyframes zap { 0% { stroke-dashoffset: 400; opacity: 1 } 45% { stroke-dashoffset: 0; opacity: 1 } 100% { stroke-dashoffset: 0; opacity: 0 } }
+  .dim { position: absolute; inset: 0; z-index: 9; background: rgba(40,25,60,.5); pointer-events: none; animation: dimIn .25s ease; transition: opacity .3s; }
+  .dim.out { opacity: 0; }
+  @keyframes dimIn { from { opacity: 0 } }
+  .b.spot { z-index: 11; }
+  .drop-bomb { position: absolute; z-index: 12; pointer-events: none; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M62 30 Q70 12 84 14' stroke='%23a0693a' stroke-width='5' fill='none' stroke-linecap='round'/%3E%3Ccircle cx='86' cy='13' r='8' fill='%23ffd23f'/%3E%3Ccircle cx='86' cy='13' r='4' fill='%23fff'/%3E%3Crect x='50' y='24' width='20' height='14' rx='4' fill='%23574b6e' transform='rotate(35 60 31)'/%3E%3Ccircle cx='45' cy='58' r='34' fill='%233b3150'/%3E%3Cellipse cx='33' cy='44' rx='10' ry='6' fill='%23fff' opacity='.35' transform='rotate(-30 33 44)'/%3E%3Ccircle cx='35' cy='58' r='4' fill='%23fff'/%3E%3Ccircle cx='55' cy='58' r='4' fill='%23fff'/%3E%3Cpath d='M38 70 Q45 64 52 70' stroke='%23fff' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") center/contain no-repeat;
+               filter: drop-shadow(0 6px 8px rgba(0,0,0,.35)); transition: transform .55s cubic-bezier(.55,0,.9,.45); }
+  .hammer { position: absolute; z-index: 12; pointer-events: none; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect x='44' y='28' width='10' height='70' rx='5' fill='%23c98b55' transform='rotate(-45 49 63)'/%3E%3Crect x='10' y='14' width='46' height='26' rx='8' fill='%23ff7aa8' stroke='%23d94f86' stroke-width='3' transform='rotate(-45 33 27)'/%3E%3Crect x='14' y='18' width='14' height='18' rx='4' fill='%23fff' opacity='.35' transform='rotate(-45 33 27)'/%3E%3C/svg%3E") center/contain no-repeat; transform-origin: 85% 85%;
+            filter: drop-shadow(0 4px 6px rgba(0,0,0,.3)); animation: swing .34s cubic-bezier(.6,0,.9,.5) forwards; }
+  @keyframes swing { from { transform: rotate(-80deg) } 78% { transform: rotate(12deg) } to { transform: rotate(3deg) } }
+  .plus5 { position: fixed; left: 0; top: 0; z-index: 60; pointer-events: none; font-size: 76px; font-weight: 900; color: #fff;
+           text-shadow: 0 4px 0 #ff6f9f, 0 0 22px rgba(255,111,159,.85); transition: transform .6s cubic-bezier(.5,0,.3,1), opacity .6s ease; }
+  .movesbox.bounce b { animation: mb .45s cubic-bezier(.3,1.6,.5,1); }
+  @keyframes mb { 40% { transform: scale(1.5); color: #ffb400; } }
+  .arrow { position: absolute; left: 0; top: 0; z-index: 12; pointer-events: none; overflow: visible; animation: dimIn .3s ease; }
   .flash { position: absolute; inset: 0; z-index: 7; pointer-events: none; background: #fff; animation: flash .65s ease-out forwards; }
   @keyframes flash { from { opacity: .85 } to { opacity: 0 } }
   .float { position: absolute; font-weight: 800; color: #fff; pointer-events: none; z-index: 9; font-size: 18px;
@@ -214,6 +228,9 @@
   .sw { width: 50px; height: 30px; border-radius: 99px; background: #e2dbea; border: none; position: relative; transition: .2s; }
   .sw::after { content: ""; position: absolute; top: 3px; left: 3px; width: 24px; height: 24px; border-radius: 50%; background: #fff; transition: .2s; box-shadow: 0 1px 3px rgba(0,0,0,.2); }
   .sw.on { background: var(--blue); } .sw.on::after { left: 23px; }
+  .segs { display: flex; gap: 4px; background: #f1ecf7; border-radius: 12px; padding: 3px; }
+  .seg { border: none; background: transparent; border-radius: 9px; padding: 6px 10px; font-size: 13px; font-weight: 700; color: var(--muted); }
+  .seg.on { background: #fff; color: var(--ink); box-shadow: 0 1px 4px rgba(0,0,0,.1); }
   .score-line { font-size: 15px; color: var(--muted); }
   .score-line b { color: var(--ink); font-size: 20px; }
   .reward { background: #fff6d8; border-radius: 12px; padding: 8px; font-size: 14px; margin-top: 8px; }
@@ -866,7 +883,7 @@ function goalIcon(g) { return g.t === "collect" ? SVG[g.c] : GOAL_ICON[g.t]; }
 // 存檔
 // ============================================================
 const SAVE_KEY = "bubble-pop-classic-v1";
-let save = { unlocked: 1, stars: {}, best: {}, items: { bomb: 2, hammer: 3, moves: 3, hint: 5 }, sound: true, unlockAll: false, seenHelp: false, rewarded: {},
+let save = { unlocked: 1, stars: {}, best: {}, items: { bomb: 2, hammer: 3, moves: 3, hint: 5 }, sound: true, mute: false, music: "box", musicVol: .6, unlockAll: false, seenHelp: false, rewarded: {},
   claimed: { stars: 0, score: 0, tiers: {} } };
 try { const s = JSON.parse(localStorage.getItem(SAVE_KEY) || "null"); if (s) save = Object.assign(save, s, { items: Object.assign(save.items, s.items || {}), claimed: Object.assign(save.claimed, s.claimed || {}) }); } catch (e) {}
 function persist() { try { localStorage.setItem(SAVE_KEY, JSON.stringify(save)); } catch (e) {} }
@@ -906,34 +923,178 @@ function checkMilestones() {
 }
 
 // ============================================================
-// 音效
+// 音效與背景音樂（全部用程式即時產生，不需要音效檔，離線也能用）
 // ============================================================
-let actx = null;
-function tone(freq, dur, type = "sine", vol = .12, slide = 0, delay = 0) {
-  if (!save.sound) return;
-  try {
-    actx = actx || new (window.AudioContext || window.webkitAudioContext)();
-    if (actx.state === "suspended") actx.resume();
-    const t = actx.currentTime + delay, o = actx.createOscillator(), g = actx.createGain();
-    o.type = type; o.frequency.setValueAtTime(freq, t);
-    if (slide) o.frequency.exponentialRampToValueAtTime(Math.max(40, freq * slide), t + dur);
-    g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(.0001, t + dur);
-    o.connect(g); g.connect(actx.destination); o.start(t); o.stop(t + dur + .02);
-  } catch (e) {}
+const AU = { ctx: null, master: null, sfx: null, music: null, rev: null, noise: null, timer: null, nextT: 0, step: 0, tempoMul: 1, style: null, mel: null };
+function audioInit() {
+  if (AU.ctx) { if (AU.ctx.state === "suspended") AU.ctx.resume().catch(() => {}); return true; }
+  try { AU.ctx = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { return false; }
+  const c = AU.ctx;
+  AU.master = c.createGain(); AU.master.connect(c.destination);
+  AU.sfx = c.createGain(); AU.sfx.connect(AU.master);
+  AU.music = c.createGain(); AU.music.connect(AU.master);
+  // 迴音（讓聲音比較有空間感）
+  const len = c.sampleRate * 2.2, ir = c.createBuffer(2, len, c.sampleRate);
+  for (let ch = 0; ch < 2; ch++) { const d = ir.getChannelData(ch); for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 2.6); }
+  AU.rev = c.createConvolver(); AU.rev.buffer = ir;
+  const rg = c.createGain(); rg.gain.value = .32; AU.rev.connect(rg); rg.connect(AU.master);
+  // 雜訊（爆炸、火箭、鼓聲用）
+  const nl = c.sampleRate, nb = c.createBuffer(1, nl, c.sampleRate), nd = nb.getChannelData(0);
+  for (let i = 0; i < nl; i++) nd[i] = Math.random() * 2 - 1;
+  AU.noise = nb;
+  applyVolumes();
+  return true;
 }
+function applyVolumes() {
+  if (!AU.ctx) return;
+  const t = AU.ctx.currentTime;
+  AU.master.gain.setTargetAtTime(save.mute ? 0 : 1, t, .05);
+  AU.sfx.gain.setTargetAtTime(save.sound ? 1 : 0, t, .05);
+  AU.music.gain.setTargetAtTime(save.music === "off" ? 0 : save.musicVol * .55, t, .1);
+}
+const anow = () => AU.ctx.currentTime;
+function envG(g, t, a, peak, d) {
+  g.gain.setValueAtTime(.0001, t); g.gain.linearRampToValueAtTime(peak, t + a); g.gain.exponentialRampToValueAtTime(.0001, t + a + d);
+}
+function voice(type, freq, t, dur, vol, o = {}) {
+  const c = AU.ctx, osc = c.createOscillator(), g = c.createGain();
+  osc.type = type; osc.frequency.setValueAtTime(freq, t);
+  if (o.slide) osc.frequency.exponentialRampToValueAtTime(Math.max(30, freq * o.slide), t + (o.slideT || dur));
+  if (o.detune) osc.detune.value = o.detune;
+  envG(g, t, o.attack || .005, vol, dur);
+  let out = g;
+  if (o.lp) { const f = c.createBiquadFilter(); f.type = "lowpass"; f.frequency.value = o.lp; g.connect(f); out = f; }
+  osc.connect(g); out.connect(o.dest || AU.sfx);
+  if (o.rev) { const s = c.createGain(); s.gain.value = o.rev; out.connect(s); s.connect(AU.rev); }
+  osc.start(t); osc.stop(t + (o.attack || .005) + dur + .05);
+}
+function noiseV(t, dur, vol, o = {}) {
+  const c = AU.ctx, s = c.createBufferSource(), f = c.createBiquadFilter(), g = c.createGain();
+  s.buffer = AU.noise; s.loop = true;
+  f.type = o.type || "bandpass"; f.frequency.setValueAtTime(o.freq || 1000, t);
+  if (o.to) f.frequency.exponentialRampToValueAtTime(o.to, t + dur);
+  f.Q.value = o.q || 1;
+  envG(g, t, o.attack || .004, vol, dur);
+  s.connect(f); f.connect(g); g.connect(o.dest || AU.sfx);
+  if (o.rev) { const r = c.createGain(); r.gain.value = o.rev; g.connect(r); r.connect(AU.rev); }
+  s.start(t, Math.random() * .5); s.stop(t + dur + .05);
+}
+const mtof = m => 440 * Math.pow(2, (m - 69) / 12);
+const PENTA = [72, 74, 76, 79, 81, 84, 86, 88, 91, 93, 96];
+function tone(freq, dur, type = "sine", vol = .12, slide = 0, delay = 0) {
+  if (!audioInit()) return;
+  voice(type, freq, anow() + delay, dur, vol, slide ? { slide } : {});
+}
+const S_ = fn => (...a) => { if (!save.sound || save.mute || !audioInit()) return; try { fn(anow(), ...a); } catch (e) {} };
 const sfx = {
-  swap: () => tone(420, .09, "triangle", .07, 1.3),
-  bad: () => { tone(260, .12, "triangle", .08, .7); tone(200, .14, "triangle", .07, .7, .1); },
-  pop: n => { tone(520 + n * 90, .12, "sine", .13, 1.6); tone(1040 + n * 120, .06, "triangle", .04, 1.2, .02); },
-  make: () => { [660, 880, 1100].forEach((f, i) => tone(f, .14, "triangle", .08, 1.2, i * .05)); },
-  rocket: () => tone(300, .35, "sawtooth", .06, 4),
-  boom: () => { tone(160, .35, "sawtooth", .08, .4); tone(90, .4, "sine", .15, .5); },
-  ice: () => tone(1500, .08, "triangle", .05, .8),
-  stone: () => tone(180, .1, "square", .05, .6),
-  win: () => { [523, 659, 784, 1046].forEach((f, i) => tone(f, .22, "triangle", .1, 1, i * .12)); },
-  lose: () => { [440, 370, 311].forEach((f, i) => tone(f, .25, "triangle", .08, .95, i * .16)); },
-  click: () => tone(700, .05, "sine", .05),
+  click: S_(t => voice("sine", 1200, t, .04, .06)),
+  swap: S_(t => { voice("sine", 480, t, .09, .1, { slide: 1.5 }); noiseV(t, .06, .03, { type: "highpass", freq: 3000 }); }),
+  bad: S_(t => { voice("triangle", 330, t, .1, .1, { slide: .8 }); voice("triangle", 262, t + .1, .14, .09, { slide: .8 }); }),
+  // 泡泡「啵」：連鎖越多，音越高
+  pop: S_((t, n) => {
+    const m = PENTA[Math.min(PENTA.length - 1, (n || 1) - 1)];
+    voice("sine", mtof(m), t, .1, .2, { slide: 1.9, slideT: .06, rev: .15 });
+    voice("triangle", mtof(m + 12), t + .02, .07, .05, { rev: .2 });
+    noiseV(t, .025, .06, { type: "highpass", freq: 4000 });
+  }),
+  make: S_(t => { [0, 4, 7, 12].forEach((d, i) => voice("triangle", mtof(84 + d), t + i * .05, .18, .09, { rev: .45 })); }),
+  rocket: S_(t => {
+    noiseV(t, .45, .28, { freq: 400, to: 5000, q: 2.5, rev: .2 });
+    voice("sawtooth", 180, t, .4, .04, { slide: 7, lp: 2500 });
+  }),
+  boom: S_(t => {
+    noiseV(t, .7, .55, { type: "lowpass", freq: 2200, to: 90, q: .7, rev: .35 });
+    voice("sine", 140, t, .55, .6, { slide: .25 });
+    voice("triangle", 70, t + .02, .4, .25, { slide: .5 });
+  }),
+  rainbow: S_(t => {
+    PENTA.forEach((m, i) => voice("sine", mtof(m), t + i * .035, .35, .08, { rev: .6 }));
+    noiseV(t, .8, .05, { type: "highpass", freq: 6000, rev: .4 });
+  }),
+  plane: S_(t => { noiseV(t, .4, .14, { freq: 700, to: 2600, q: 3 }); voice("sine", mtof(91), t + .42, .35, .14, { rev: .5 }); voice("sine", mtof(96), t + .46, .3, .07, { rev: .5 }); }),
+  ice: S_(t => { noiseV(t, .07, .22, { type: "highpass", freq: 3000 }); voice("sine", 2600, t, .05, .06, { slide: .7 }); noiseV(t + .04, .05, .12, { type: "highpass", freq: 5000 }); }),
+  stone: S_(t => { voice("sine", 150, t, .16, .4, { slide: .45 }); noiseV(t, .1, .22, { type: "lowpass", freq: 700 }); }),
+  win: S_(t => {
+    [[72, 0], [76, .12], [79, .24], [84, .36], [83, .52], [84, .64]].forEach(([m, d]) => { voice("triangle", mtof(m), t + d, .28, .12, { rev: .4 }); voice("sine", mtof(m + 12), t + d, .2, .04, { rev: .4 }); });
+    [60, 64, 67].forEach(m => voice("sine", mtof(m), t + .64, .9, .06, { rev: .4 }));
+  }),
+  lose: S_(t => { [69, 66, 62, 57].forEach((m, i) => voice("triangle", mtof(m), t + i * .18, .3, .09, { rev: .3 })); }),
+  chest: S_(t => {
+    for (let i = 0; i < 12; i++) voice("sine", mtof(72 + i * 2), t + i * .03, .2, .05, { rev: .5 });
+    [84, 88, 91, 96].forEach(m => voice("triangle", mtof(m), t + .4, 1.1, .07, { rev: .6 }));
+  }),
+  bombDrop: S_(t => { voice("sine", 1800, t, .5, .09, { slide: .2 }); }),
+  swing: S_(t => noiseV(t, .3, .2, { freq: 500, to: 2200, q: 1.5 })),
+  hammerHit: S_(t => { voice("sine", 110, t, .25, .6, { slide: .4 }); noiseV(t, .18, .35, { type: "lowpass", freq: 1500, to: 200, rev: .2 }); }),
+  coin: S_(t => { voice("square", mtof(83), t, .08, .06, { lp: 4000 }); voice("square", mtof(88), t + .08, .3, .06, { lp: 4000, rev: .3 }); }),
+  chime: S_(t => { voice("sine", mtof(88), t, .5, .1, { rev: .6 }); voice("sine", mtof(93), t + .15, .6, .08, { rev: .6 }); }),
 };
+
+// ---------- 背景音樂 ----------
+const MUSIC = {
+  box: { bpm: 104, swing: 0, prog: [[48, 60, 64, 67], [45, 57, 60, 64], [41, 53, 57, 60], [43, 55, 59, 62], [48, 60, 64, 67], [45, 57, 60, 64], [38, 50, 53, 57], [43, 55, 59, 62]] },
+  lofi: { bpm: 76, swing: .32, prog: [[41, 57, 60, 64, 65], [40, 55, 59, 62, 64], [38, 53, 57, 60, 62], [36, 52, 55, 59, 60]] },
+};
+function makeMelody(style) {
+  // 用固定的亂數產生旋律，每次聽到的都是同一首歌
+  const r = mulberry32(style === "box" ? 2024 : 777), P = MUSIC[style].prog, mel = [];
+  for (let bar = 0; bar < P.length; bar++) {
+    const ch = P[bar].slice(1);
+    for (let s = 0; s < 16; s++) {
+      let note = null;
+      if (style === "box") {
+        if (s % 2 === 0 && (s % 4 === 0 || r() < .55)) {
+          const base = ch[Math.floor(r() * ch.length)] + (r() < .7 ? 24 : 12);
+          note = r() < .15 ? base + 2 : base;
+        }
+      } else if ((s === 2 || s === 6 || s === 9 || s === 13) && r() < .45) note = PENTA[Math.floor(r() * 6)] - 12;
+      mel.push(note);
+    }
+  }
+  return mel;
+}
+function playStep(step, t) {
+  const st = MUSIC[AU.style], P = st.prog, bar = Math.floor(step / 16) % P.length, s = step % 16, ch = P[bar];
+  const D = AU.music;
+  const spb = 60 / (st.bpm * AU.tempoMul);
+  const note = AU.mel[(step) % AU.mel.length];
+  if (AU.style === "box") {
+    // 音樂盒：清脆的高音鈴聲 ＋ 低音
+    if (note) { voice("sine", mtof(note), t, 1.1, .11, { dest: D, rev: .55 }); voice("triangle", mtof(note + 12), t, .25, .025, { dest: D, rev: .5 }); }
+    if (s === 0 || s === 8) voice("sine", mtof(ch[0]), t, spb * 1.6, .09, { dest: D, attack: .02 });
+    if (s % 4 === 2) voice("sine", mtof(ch[1 + (s / 4 | 0) % 3]), t, .5, .025, { dest: D, rev: .4 });
+  } else {
+    // Lo-fi：柔和的電鋼琴和弦 ＋ 鼓 ＋ 黑膠雜音
+    if (s === 0) ch.slice(1).forEach((m, i) => { voice("sine", mtof(m), t + i * .012, spb * 3.6, .035, { dest: D, attack: .03, lp: 1800, rev: .3 }); voice("triangle", mtof(m), t + i * .012, spb * 3, .012, { dest: D, attack: .03, lp: 1200, detune: 8 }); });
+    if (s === 10 && Math.random() < .5) ch.slice(2).forEach(m => voice("sine", mtof(m), t, spb * 1.5, .022, { dest: D, attack: .02, lp: 1600 }));
+    if (s === 0) voice("sine", mtof(ch[0]), t, spb * 2.5, .14, { dest: D, attack: .02, lp: 300 });
+    if (s === 0 || s === 10 || (s === 7 && Math.random() < .3)) { voice("sine", 110, t, .25, .38, { dest: D, slide: .4, slideT: .12 }); }
+    if (s === 4 || s === 12) { noiseV(t, .16, .12, { dest: D, freq: 1800, q: .8 }); voice("triangle", 190, t, .08, .05, { dest: D }); }
+    if (s % 2 === 0) noiseV(t, .035, s % 4 === 2 ? .025 : .04, { dest: D, type: "highpass", freq: 7500 });
+    if (note) voice("triangle", mtof(note), t, .6, .045, { dest: D, attack: .01, lp: 2500, rev: .45 });
+    if (Math.random() < .12) noiseV(t + Math.random() * .1, .008, .03, { dest: D, type: "highpass", freq: 3000 });
+  }
+}
+function musicTick() {
+  if (!AU.ctx || !AU.style) return;
+  const st = MUSIC[AU.style], stepDur = 60 / (st.bpm * AU.tempoMul) / 4;
+  while (AU.nextT < AU.ctx.currentTime + .15) {
+    const sw = (st.swing && AU.step % 4 === 2) ? st.swing * stepDur : 0;
+    try { playStep(AU.step, AU.nextT + sw); } catch (e) {}
+    AU.nextT += stepDur; AU.step++;
+  }
+}
+function musicStart() {
+  musicStop();
+  if (save.music === "off" || save.mute || !audioInit()) return;
+  AU.style = save.music; AU.mel = makeMelody(AU.style); AU.step = 0; AU.nextT = AU.ctx.currentTime + .15;
+  AU.timer = setInterval(musicTick, 30);
+}
+function musicStop() { if (AU.timer) clearInterval(AU.timer); AU.timer = null; }
+function setTense(on) { AU.tempoMul = on ? 1.18 : 1; }
+// 瀏覽器規定：要使用者先點一下，才能開始播放聲音
+document.addEventListener("pointerdown", () => { audioInit(); if (!AU.timer && save.music !== "off" && !save.mute) musicStart(); }, { capture: true });
+document.addEventListener("visibilitychange", () => { if (document.hidden) musicStop(); else if (AU.ctx && save.music !== "off" && !save.mute) musicStart(); });
 
 // ============================================================
 // 遊戲狀態與繪圖
@@ -1007,6 +1168,7 @@ let lastGoals = "";
 function updateHud() {
   $("gMoves").textContent = moves;
   $("movesBox").classList.toggle("low", moves <= 5 && moves > 0);
+  setTense(!ended && moves <= 5 && moves > 0 && !$("game").classList.contains("hidden"));
   const gp = goalProgress(S, spec);
   const sig = gp.map(g => g.left).join(",");
   if (sig !== lastGoals) {
@@ -1027,7 +1189,7 @@ function updateHud() {
   $("itHint").disabled = it.hint <= 0;
   $("itBomb").classList.toggle("active", mode === "bomb");
   $("itHammer").classList.toggle("active", mode === "hammer");
-  $("soundBtn").textContent = save.sound ? "🔊" : "🔇";
+  $("soundBtn").textContent = save.mute ? "🔇" : "🔊";
 }
 let bannerTimer = null;
 function banner(text, ms = 2600) {
@@ -1102,7 +1264,7 @@ function startLevel(n) {
   updateHud();
   if (!save.seenHelp) { save.seenHelp = true; persist(); showHelp(); }
 }
-function show(id) { for (const s of ["menu", "game"]) $(s).classList.toggle("hidden", s !== id); }
+function show(id) { for (const s of ["menu", "game"]) $(s).classList.toggle("hidden", s !== id); if (id === "menu") setTense(false); }
 
 // ============================================================
 // 操作
@@ -1203,6 +1365,26 @@ function particles(x, y, n, spread, colorIdx) {
     bd.appendChild(p); setTimeout(() => p.remove(), 1150);
   }
 }
+function dimBoard(ids) {
+  const d = document.createElement("div"); d.className = "dim"; $("board").appendChild(d);
+  ids.forEach(id => { const el = els.get(id); el && el.classList.add("spot"); });
+  return () => { d.classList.add("out"); setTimeout(() => d.remove(), 320); ids.forEach(id => { const el = els.get(id); el && el.classList.remove("spot"); }); };
+}
+function zapLines(x, y, targets) {
+  const ns = "http://www.w3.org/2000/svg", svg = document.createElementNS(ns, "svg");
+  svg.setAttribute("class", "zap"); svg.setAttribute("width", S.W * cs); svg.setAttribute("height", S.H * cs);
+  const cx = x * cs + cs / 2, cy = (S.H - 1 - y) * cs + cs / 2;
+  targets.slice(0, 40).forEach(([tx, ty], i) => {
+    for (const [w, c] of [[cs * .22, "rgba(255,190,120,.75)"], [cs * .08, "#fff"]]) {
+      const l = document.createElementNS(ns, "line");
+      l.setAttribute("x1", cx); l.setAttribute("y1", cy); l.setAttribute("x2", tx * cs + cs / 2); l.setAttribute("y2", (S.H - 1 - ty) * cs + cs / 2);
+      l.setAttribute("stroke", c); l.setAttribute("stroke-width", w); l.setAttribute("stroke-dasharray", 600);
+      l.style.animationDelay = (i * 18) + "ms"; svg.appendChild(l);
+    }
+    particles(tx, ty, 3, .5, -1);
+  });
+  $("board").appendChild(svg); setTimeout(() => svg.remove(), 1200);
+}
 function shake(level) {
   const b = $("board"); b.classList.remove("shake1", "shake2"); b.offsetHeight;
   b.classList.add(level > 1 ? "shake2" : "shake1"); setTimeout(() => b.classList.remove("shake1", "shake2"), 700);
@@ -1243,15 +1425,15 @@ function effectFx(ef, info) {
     case "bigcross": for (let d = -1; d <= 1; d++) { row(ef.y + d, ef.x); col(ef.x + d, ef.y); } sfx.rocket(); sfx.boom(); shake(2); break;
     case "bigbomb": boom(ef.x, ef.y, 2); sfx.boom(); shake(2); break;
     case "rainbow": case "rainbowSp":
-      zapTo(ef.x, ef.y, removedPos); add("flash", {}, 800); particles(ef.x, ef.y, 24, 2.5, -1); sfx.make(); shake(1); break;
-    case "rainbow2": add("flash", {}, 800); for (let i = 0; i < 6; i++) particles(Math.floor(Math.random() * S.W), Math.floor(Math.random() * S.H), 14, 2.5, -1); sfx.make(); sfx.boom(); shake(2); break;
+      zapTo(ef.x, ef.y, removedPos); add("flash", {}, 800); particles(ef.x, ef.y, 24, 2.5, -1); sfx.rainbow(); shake(1); break;
+    case "rainbow2": add("flash", {}, 800); for (let i = 0; i < 6; i++) particles(Math.floor(Math.random() * S.W), Math.floor(Math.random() * S.H), 14, 2.5, -1); sfx.rainbow(); sfx.boom(); shake(2); break;
     case "plane": if (ef.tx !== undefined) {
       const f = document.createElement("div"); f.className = "flyer";
       Object.assign(f.style, { width: cs + "px", height: cs + "px", left: 0, top: 0, transform: tf(ef.x, ef.y) });
       bd.appendChild(f); bd.offsetHeight;
       const ang = Math.atan2(-(ef.ty - ef.y), ef.tx - ef.x) * 180 / Math.PI;
       f.style.transform = tf(ef.tx, ef.ty) + ` rotate(${ang + 22}deg) scale(1.4)`;
-      setTimeout(() => { particles(ef.tx, ef.ty, 12, 1.2, -1); f.remove(); }, 440); tone(900, .3, "sine", .06, 1.8);
+      setTimeout(() => { particles(ef.tx, ef.ty, 12, 1.2, -1); f.remove(); }, 440); sfx.plane();
     } break;
   }
 }
@@ -1319,29 +1501,68 @@ function setMode(m) {
 $("itBomb").onclick = () => { if (busy || ended) return; if (mode === "bomb") return setMode(null); if (save.items.bomb > 0) setMode("bomb"); };
 $("itHammer").onclick = () => { if (busy || ended) return; if (mode === "hammer") return setMode(null); if (save.items.hammer > 0) setMode("hammer"); };
 async function useBomb(color) {
-  setMode(null); save.items.bomb--; usedItem = true; persist(); busy = true;
-  const seeds = [];
-  for (let x = 0; x < S.W; x++) for (let y = 0; y < S.H; y++) { const b = S.cell[x][y]; if (b && b.c === color) { seeds.push([x, y]); els.get(b.id).classList.add("hint"); } }
-  sfx.boom(); await sleep(380);
+  setMode(null); save.items.bomb--; usedItem = true; persist(); busy = true; updateHud();
+  const seeds = [], ids = [];
+  for (let x = 0; x < S.W; x++) for (let y = 0; y < S.H; y++) { const b = S.cell[x][y]; if (b && b.c === color) { seeds.push([x, y]); ids.push(b.id); els.get(b.id).classList.add("hint"); } }
+  const undim = dimBoard(ids);
+  // 大炸彈從上面掉下來
+  const size = cs * 2, cx = S.W * cs / 2, cy = S.H * cs / 2;
+  const bomb = document.createElement("div"); bomb.className = "drop-bomb";
+  Object.assign(bomb.style, { width: size + "px", height: size + "px", left: (cx - size / 2) + "px", top: (cy - size / 2) + "px", transform: `translateY(${-(cy + size)}px) rotate(-25deg)` });
+  $("board").appendChild(bomb); bomb.offsetHeight;
+  sfx.bombDrop(); bomb.style.transform = "translateY(0) rotate(8deg)";
+  await sleep(570); bomb.remove();
+  // 爆炸 ＋ 閃電打到每一顆同色泡泡
+  const mx = (S.W - 1) / 2, my = (S.H - 1) / 2;
+  effectFx({ sp: "bigbomb", x: mx, y: my }, null);
+  const fl = document.createElement("div"); fl.className = "flash"; $("board").appendChild(fl); setTimeout(() => fl.remove(), 800);
+  zapLines(mx, my, seeds); centerMsg("全轟炸！");
+  await sleep(420); undim();
   const s0 = S.score;
   const info = processClear(S, seeds, { mult: 1 });
-  info.effects.unshift({ sp: "rainbow", x: 0, y: 0 });
   await resolveLoop(info, s0);
   busy = false; afterMove();
 }
 async function useHammer(x, y) {
   if (!S.cell[x][y] && !S.stone[x][y]) return;
-  setMode(null); save.items.hammer--; usedItem = true; persist(); busy = true;
-  sfx.stone();
+  setMode(null); save.items.hammer--; usedItem = true; persist(); busy = true; updateHud();
+  const size = cs * 1.8, ccx = x * cs + cs / 2, ccy = (S.H - 1 - y) * cs + cs / 2;
+  const h = document.createElement("div"); h.className = "hammer";
+  Object.assign(h.style, { width: size + "px", height: size + "px", left: (ccx - .3 * size) + "px", top: (ccy - .3 * size) + "px" });
+  $("board").appendChild(h); sfx.swing();
+  await sleep(290);
+  sfx.hammerHit(); shake(1); particles(x, y, 18, 1.5, -1);
+  const w = document.createElement("div"); w.className = "wave";
+  Object.assign(w.style, { left: (ccx - cs) + "px", top: (ccy - cs) + "px", width: cs * 2 + "px", height: cs * 2 + "px" });
+  $("board").appendChild(w); setTimeout(() => w.remove(), 700);
+  setTimeout(() => { h.style.transition = "opacity .25s"; h.style.opacity = "0"; setTimeout(() => h.remove(), 260); }, 200);
+  await sleep(140);
   const s0 = S.score;
   const info = processClear(S, [[x, y]], { mult: 1 });
-  info.effects.unshift({ sp: "bomb", x, y });
   await resolveLoop(info, s0);
   busy = false; afterMove();
 }
-$("itMoves").onclick = () => {
+async function addMovesFx(n) {
+  const p = document.createElement("div"); p.className = "plus5"; p.textContent = "+" + n;
+  document.body.appendChild(p);
+  const w = p.offsetWidth, hh = p.offsetHeight, x0 = innerWidth / 2 - w / 2, y0 = innerHeight / 2 - hh / 2;
+  p.style.transition = "none"; p.style.transform = `translate(${x0}px, ${y0}px) scale(.3)`; p.style.opacity = "0"; p.offsetHeight;
+  p.style.transition = ""; p.style.transform = `translate(${x0}px, ${y0}px) scale(1.2)`; p.style.opacity = "1";
+  sfx.coin(); await sleep(480);
+  const r = $("movesBox").getBoundingClientRect();
+  p.style.transform = `translate(${r.left + r.width / 2 - w / 2}px, ${r.top + r.height / 2 - hh / 2}px) scale(.3)`; p.style.opacity = ".2";
+  await sleep(560); p.remove();
+  for (let i = 0; i < n; i++) {
+    moves++; updateHud();
+    const mb = $("movesBox"); mb.classList.remove("bounce"); mb.offsetHeight; mb.classList.add("bounce");
+    sfx.pop(i + 3); await sleep(95);
+  }
+}
+$("itMoves").onclick = async () => {
   if (busy || ended || save.items.moves <= 0) return;
-  save.items.moves--; usedItem = true; persist(); moves += 5; updateHud(); sfx.make(); banner("步數 +5！", 1400);
+  save.items.moves--; usedItem = true; persist(); busy = true; updateHud();
+  await addMovesFx(5);
+  busy = false;
 };
 $("itHint").onclick = async () => {
   if (busy || ended || save.items.hint <= 0) return;
@@ -1350,12 +1571,32 @@ $("itHint").onclick = async () => {
   busy = false; hideBanner();
   if (!mv) return;
   save.items.hint--; usedItem = true; persist(); updateHud();
-  for (const [x, y] of mv) { const b = S.cell[x][y]; b && els.get(b.id).classList.add("hint"); }
+  const ids = mv.map(([x, y]) => S.cell[x][y].id);
+  ids.forEach(id => els.get(id).classList.add("hint"));
+  const undim = dimBoard(ids); sfx.chime();
+  // 兩顆之間的雙向箭頭
+  const ns = "http://www.w3.org/2000/svg", svg = document.createElementNS(ns, "svg");
+  svg.setAttribute("class", "arrow"); svg.setAttribute("width", S.W * cs); svg.setAttribute("height", S.H * cs);
+  const [[ax, ay], [bx, by]] = mv, P = (x, y) => [x * cs + cs / 2, (S.H - 1 - y) * cs + cs / 2];
+  const [x1, y1] = P(ax, ay), [x2, y2] = P(bx, by), mx = (x1 + x2) / 2, my = (y1 + y2) / 2;
+  const horiz = ay === by, off = cs * .62;
+  const ax1 = horiz ? x1 + cs * .22 : x1, ay1 = horiz ? y1 - off : y1 + cs * .22, ax2 = horiz ? x2 - cs * .22 : x2, ay2 = horiz ? y2 - off : y2 - cs * .22;
+  const cxp = horiz ? mx : mx + off, cyp = horiz ? my - off * 1.3 : my;
+  const ax1b = horiz ? ax1 : ax1 + off, ax2b = horiz ? ax2 : ax2 + off;
+  svg.innerHTML = `<defs><marker id="ah" markerWidth="4" markerHeight="4" refX="2" refY="2" orient="auto-start-reverse"><path d="M0,0 L4,2 L0,4 Z" fill="#fff"/></marker></defs>
+    <path d="M${ax1b},${ay1} Q${cxp},${cyp} ${ax2b},${ay2}" stroke="#ffd23f" stroke-width="${cs * .2}" fill="none" stroke-linecap="round" opacity=".6"/>
+    <path d="M${ax1b},${ay1} Q${cxp},${cyp} ${ax2b},${ay2}" stroke="#fff" stroke-width="${cs * .08}" fill="none" stroke-linecap="round" marker-start="url(#ah)" marker-end="url(#ah)"/>`;
+  $("board").appendChild(svg);
+  setTimeout(() => { undim(); svg.style.transition = "opacity .3s"; svg.style.opacity = "0"; setTimeout(() => svg.remove(), 320); }, 1700);
   banner("試試交換這兩顆！", 2500);
 };
 $("restartBtn").onclick = () => { if (!busy) { sfx.click(); startLevel(spec.n); } };
 $("backBtn").onclick = () => { if (busy) return; sfx.click(); setMode(null); buildMenu(); show("menu"); };
-$("soundBtn").onclick = () => { save.sound = !save.sound; persist(); updateHud(); sfx.click(); };
+$("soundBtn").onclick = () => {
+  save.mute = !save.mute; persist(); updateHud(); applyVolumes();
+  if (save.mute) musicStop(); else { musicStart(); sfx.click(); }
+  banner(save.mute ? "已靜音（音樂和音效都關閉）" : "已開啟聲音", 1400);
+};
 
 // ============================================================
 // 過關 / 失敗
@@ -1388,7 +1629,7 @@ async function win() {
   while (moves > 0) {
     moves--; bonus += bonusPer; S.score += bonusPer;
     const x = Math.floor(Math.random() * S.W), y = Math.floor(Math.random() * S.H);
-    floatText("+" + bonusPer, x, y); tone(700 + (bonus / bonusPer) * 40, .08, "triangle", .06);
+    floatText("+" + bonusPer, x, y); sfx.pop(Math.min(11, bonus / bonusPer));
     updateHud(); await sleep(110);
   }
   await sleep(300);
@@ -1402,7 +1643,7 @@ async function win() {
   if (n % 10 === 0 && !save.rewarded[n]) { save.rewarded[n] = 1; for (const k in icons) save.items[k]++; rewards.push(...Object.values(icons)); }
   const milestones = checkMilestones();
   persist();
-  if (milestones.length) sfx.win();
+  if (milestones.length) setTimeout(() => sfx.chest(), 700);
   modal(`<h3>過關！</h3>
     <div class="bigstars">${[1, 2, 3].map(i => i <= st ? "<span>★</span>" : "<i>★</i>").join("")}</div>
     <div class="score-line">分數 <b>${sc}</b></div>
@@ -1425,7 +1666,7 @@ function lose() {
       ${can ? `<button class="btn blue" data-a="more">➕ 用道具多 5 步（剩 ${save.items.moves} 個）</button>` : ""}
       <button class="btn pri" data-a="retry">重新挑戰</button><button class="btn" data-a="menu">回選關</button>
     </div>`, a => {
-      if (a === "more") { save.items.moves--; usedItem = true; persist(); moves += 5; ended = false; updateHud(); }
+      if (a === "more") { save.items.moves--; usedItem = true; persist(); ended = false; busy = true; updateHud(); addMovesFx(5).then(() => { busy = false; }); }
       else if (a === "retry") startLevel(spec.n); else { buildMenu(); show("menu"); }
     });
 }
@@ -1435,6 +1676,8 @@ function lose() {
 // ============================================================
 function modal(html, onAction) {
   $("modalBox").innerHTML = html;
+  const vr = $("modalBox").querySelector("#volR");
+  if (vr) vr.oninput = () => { save.musicVol = +vr.value; persist(); applyVolumes(); };
   $("modal").classList.remove("hidden");
   $("modalBox").onclick = e => {
     const b = e.target.closest("[data-a]"); if (!b) return;
@@ -1459,10 +1702,25 @@ function showHelp() {
 }
 function showSettings() {
   const row = (k, label) => `<div class="toggle"><span>${label}</span><button class="sw ${save[k] ? "on" : ""}" data-a="${k}" data-keep="1"></button></div>`;
-  modal(`<h3>設定</h3>${row("sound", "音效")}${row("unlockAll", "解鎖全部關卡（試玩用）")}
+  const seg = [["box", "🎵 音樂盒"], ["lofi", "☕ Lo-fi"], ["off", "關閉"]].map(([v, t]) => `<button class="seg ${save.music === v ? "on" : ""}" data-a="music" data-v="${v}" data-keep="1">${t}</button>`).join("");
+  modal(`<h3>設定</h3>
+    ${row("mute", "全部靜音")}
+    ${row("sound", "音效")}
+    <div class="toggle" style="flex-wrap:wrap;gap:8px"><span>背景音樂</span><div class="segs">${seg}</div></div>
+    <div class="toggle"><span>音樂音量</span><input type="range" id="volR" min="0" max="1" step="0.05" value="${save.musicVol}" style="width:150px;accent-color:#7c8cff"></div>
+    ${row("unlockAll", "解鎖全部關卡（試玩用）")}
     <p style="font-size:13px">道具：💥 ${save.items.bomb}　🔨 ${save.items.hammer}　➕ ${save.items.moves}　🆘 ${save.items.hint}</p>
     <div class="btns"><button class="btn" data-a="reset" data-keep="1">清除所有進度</button><button class="btn pri" data-a="close">完成</button></div>`, (a, b) => {
-      if (a === "sound" || a === "unlockAll") { save[a] = !save[a]; persist(); b.classList.toggle("on", save[a]); }
+      if (a === "sound" || a === "unlockAll" || a === "mute") {
+        save[a] = !save[a]; persist(); b.classList.toggle("on", save[a]); applyVolumes();
+        if (a === "mute") { if (save.mute) musicStop(); else musicStart(); updateHud(); }
+        if (a === "sound" && save.sound) sfx.click();
+      }
+      else if (a === "music") {
+        save.music = b.dataset.v; persist(); applyVolumes();
+        b.parentNode.querySelectorAll(".seg").forEach(x => x.classList.toggle("on", x === b));
+        musicStart();
+      }
       else if (a === "reset") {
         if (b.dataset.confirm) { try { localStorage.removeItem(SAVE_KEY); } catch (e) {} location.reload(); }
         else { b.dataset.confirm = "1"; b.textContent = "確定要清除嗎？再按一次"; b.style.background = "#ffd6d6"; }
