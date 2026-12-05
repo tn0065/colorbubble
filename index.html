@@ -91,10 +91,27 @@
   .bar .mk.on { color: #ffc93c; text-shadow: 0 0 4px rgba(255,201,60,.7); }
 
   .board-wrap { flex: 1; display: flex; align-items: center; justify-content: center; width: 100%; min-height: 0; }
-  #board { position: relative; border-radius: 18px; background-color: rgba(255,255,255,.55);
-           box-shadow: inset 0 2px 10px rgba(120,90,170,.10), 0 8px 26px rgba(120,90,170,.12); touch-action: none; overflow: hidden; }
+  #board { position: relative; touch-action: none; overflow: visible; }
   .tile { position: absolute; border-radius: 22%; }
-  .tile.slot { background: rgba(200,185,225,.18); }
+  .tile.slot { background: rgba(255,255,255,.75); box-shadow: inset 0 1px 4px rgba(120,90,170,.12), 0 1px 2px rgba(120,90,170,.08); }
+  .tile.hole { display: none; }
+  .tile.cream1, .tile.cream2, .tile.cream3 { z-index: 2; background-size: 100% 100%; filter: drop-shadow(0 2px 3px rgba(150,80,110,.25)); }
+  .tile.cream1 { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect x='4' y='4' width='92' height='92' rx='22' fill='%23ffdcab'/%3E%3Cpath d='M16 70 Q16 56 30 56 Q30 42 46 42 Q48 26 62 30 Q76 34 70 46 Q86 46 84 60 Q86 74 70 74 L28 76 Q16 76 16 70Z' stroke='%23c9895a' stroke-width='2.5' fill='%23fff6e6'/%3E%3Cpath d='M30 58 Q40 52 50 56 M46 44 Q56 40 64 44' stroke='white' stroke-width='4' fill='none' stroke-linecap='round' opacity='.7'/%3E%3C/svg%3E"); } .tile.cream2 { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect x='4' y='4' width='92' height='92' rx='22' fill='%23ffb8d1'/%3E%3Cpath d='M16 70 Q16 56 30 56 Q30 42 46 42 Q48 26 62 30 Q76 34 70 46 Q86 46 84 60 Q86 74 70 74 L28 76 Q16 76 16 70Z' stroke='%23c9895a' stroke-width='2.5' fill='%23ffeef5'/%3E%3Cpath d='M30 58 Q40 52 50 56 M46 44 Q56 40 64 44' stroke='white' stroke-width='4' fill='none' stroke-linecap='round' opacity='.7'/%3E%3C/svg%3E"); } .tile.cream3 { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect x='4' y='4' width='92' height='92' rx='22' fill='%23ff7fab'/%3E%3Cpath d='M16 70 Q16 56 30 56 Q30 42 46 42 Q48 26 62 30 Q76 34 70 46 Q86 46 84 60 Q86 74 70 74 L28 76 Q16 76 16 70Z' stroke='%23c9895a' stroke-width='2.5' fill='%23ffe3ee'/%3E%3Cpath d='M30 58 Q40 52 50 56 M46 44 Q56 40 64 44' stroke='white' stroke-width='4' fill='none' stroke-linecap='round' opacity='.7'/%3E%3Ccircle cx='60' cy='26' r='9' fill='%23e8264d'/%3E%3Ccircle cx='57' cy='23' r='3' fill='white' opacity='.7'/%3E%3C/svg%3E"); }
+  .syr { position: absolute; z-index: 4; pointer-events: none; border-radius: 26%; display: none; }
+  .syr.s1, .syr.s2 { display: block; }
+  .syr.s1 { background: linear-gradient(160deg, rgba(255,205,90,.55), rgba(240,140,20,.5)); box-shadow: inset 0 0 0 3px rgba(255,170,40,.75), inset 0 6px 8px rgba(255,255,255,.45); }
+  .syr.s2 { background: linear-gradient(160deg, rgba(240,160,40,.72), rgba(190,90,10,.7)); box-shadow: inset 0 0 0 4px rgba(200,110,10,.9), inset 0 6px 8px rgba(255,255,255,.4); }
+  .syr::after { content: ""; position: absolute; left: 18%; bottom: -10%; width: 16%; height: 26%; border-radius: 0 0 50% 50%; background: inherit; }
+  .syr::before { content: ""; position: absolute; right: 22%; bottom: -6%; width: 12%; height: 18%; border-radius: 0 0 50% 50%; background: inherit; }
+  .tile.choc1 { z-index: 2; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect x='4' y='4' width='92' height='92' rx='18' fill='%235a3424'/%3E%3Crect x='10' y='10' width='37' height='37' rx='7' fill='%237a4a33'/%3E%3Crect x='53' y='10' width='37' height='37' rx='7' fill='%237a4a33'/%3E%3Crect x='10' y='53' width='37' height='37' rx='7' fill='%237a4a33'/%3E%3Crect x='53' y='53' width='37' height='37' rx='7' fill='%237a4a33'/%3E%3Crect x='14' y='14' width='29' height='8' rx='4' fill='%23a06a4c' opacity='.8'/%3E%3Crect x='57' y='14' width='29' height='8' rx='4' fill='%23a06a4c' opacity='.8'/%3E%3Crect x='14' y='57' width='29' height='8' rx='4' fill='%23a06a4c' opacity='.8'/%3E%3Crect x='57' y='57' width='29' height='8' rx='4' fill='%23a06a4c' opacity='.8'/%3E%3C/svg%3E") center/100% 100% no-repeat; filter: drop-shadow(0 2px 3px rgba(60,30,10,.35)); }
+  .syr.f1, .syr.f2 { display: block; border-radius: 26%; background-size: 100% 100%; filter: drop-shadow(0 2px 3px rgba(80,110,160,.3)); }
+  .syr.f1::after, .syr.f1::before, .syr.f2::after, .syr.f2::before { display: none; }
+  .syr.f1 { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect x='3' y='3' width='94' height='94' rx='26' fill='%23f4f8ff'/%3E%3Cpath d='M12 30 Q22 16 36 24 Q50 10 64 22 Q80 12 88 28' stroke='white' stroke-width='6' fill='none' stroke-linecap='round' opacity='.9'/%3E%3Crect x='28' y='48' width='12' height='4' rx='2' fill='%23ff7aa8' transform='rotate(30 34 50)'/%3E%3Crect x='56' y='60' width='12' height='4' rx='2' fill='%2366c7ff' transform='rotate(-25 62 62)'/%3E%3Crect x='40' y='72' width='12' height='4' rx='2' fill='%23ffd23f' transform='rotate(60 46 74)'/%3E%3Crect x='66' y='40' width='12' height='4' rx='2' fill='%237ee08a' transform='rotate(10 72 42)'/%3E%3C/svg%3E"); } .syr.f2 { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect x='3' y='3' width='94' height='94' rx='26' fill='%23d6e8ff'/%3E%3Cpath d='M12 30 Q22 16 36 24 Q50 10 64 22 Q80 12 88 28' stroke='white' stroke-width='6' fill='none' stroke-linecap='round' opacity='.9'/%3E%3Crect x='28' y='48' width='12' height='4' rx='2' fill='%23ff7aa8' transform='rotate(30 34 50)'/%3E%3Crect x='56' y='60' width='12' height='4' rx='2' fill='%2366c7ff' transform='rotate(-25 62 62)'/%3E%3Crect x='40' y='72' width='12' height='4' rx='2' fill='%23ffd23f' transform='rotate(60 46 74)'/%3E%3Crect x='66' y='40' width='12' height='4' rx='2' fill='%237ee08a' transform='rotate(10 72 42)'/%3E%3Crect x='3' y='3' width='94' height='94' rx='26' fill='none' stroke='%2399c2f0' stroke-width='6'/%3E%3C/svg%3E"); }
+  .tile.grow { animation: grow .45s cubic-bezier(.3,1.6,.5,1); }
+  @keyframes grow { from { transform: scale(.2); } }
+  .syr.melt { animation: melt .4s ease; }
+  @keyframes melt { 50% { transform: scale(1.15); opacity: .4; } }
+  .b.stuck .in { animation: wiggle .35s ease; }
   .tile.ice1 { background: linear-gradient(145deg, #c9ecff, #8fd0fb); box-shadow: inset 0 0 0 3px rgba(255,255,255,.9), 0 0 0 1px #8fd0fb; }
   .tile.ice2 { background: linear-gradient(145deg, #7cc2f7, #3f8fe0); box-shadow: inset 0 0 0 3px rgba(255,255,255,.9), inset 0 0 0 7px rgba(170,220,255,.8), 0 0 0 1px #3f8fe0; }
   .tile.ice1, .tile.ice2 { border-radius: 16%; }
@@ -298,7 +315,9 @@
 // 座標：x 由左到右，y 由下到上（y=0 是最底下）
 // 泡泡 {id, c, sp}：c 顏色 0..5（彩虹為 -1）；sp 特殊效果 "" | "rh"(橫向火箭) | "rv"(直向火箭) | "bomb" | "rainbow" | "plane"(紙飛機)
 // ============================================================
-const PER_TIER = 50, MAX_LEVEL = 1000;
+const PER_TIER = 50, BASE_LEVELS = 500;
+// 目前可以玩的關卡數：本體 500 關，載入關卡包之後會變多
+var MAX_LEVEL = BASE_LEVELS;
 
 function mulberry32(a) {
   return function () {
@@ -317,68 +336,173 @@ const grid2 = (W, H, v) => Array.from({ length: W }, () => new Array(H).fill(v))
 // ---------- 關卡設計（每 50 關一區，共 20 區） ----------
 // 預設步數（校正前）
 const baseMoves = t => 18 + Math.round(t * 0.3);
+// ---------- 場地形狀（每 5 關換一次，越後面越難） ----------
+const SHAPE_POOLS = [
+  [0, ["rect", "corners1"]], [1, ["corners2", "zigzag"]], [3, ["plus", "hourglass", "windows"]],
+  [6, ["diamond", "heart", "donut"]], [10, ["islands"]],
+];
+const SHAPE_NAMES = { rect: "長方形", corners1: "切角", corners2: "大切角", zigzag: "鋸齒", plus: "十字", hourglass: "沙漏",
+  windows: "四扇窗", diamond: "菱形", heart: "愛心", donut: "甜甜圈", islands: "雙島" };
+function shapeMask(name, W, H) {
+  const hole = grid2(W, H, false), cx = (W - 1) / 2, cy = (H - 1) / 2;
+  const set = (x, y) => { if (x >= 0 && y >= 0 && x < W && y < H) { hole[x][y] = true; hole[W - 1 - x][y] = true; } };
+  switch (name) {
+    case "corners1": set(0, 0); set(0, H - 1); break;
+    case "corners2": for (const y of [0, H - 1]) set(0, y); set(1, 0); set(1, H - 1); set(0, 1); set(0, H - 2); break;
+    case "zigzag": for (let y = 1; y < H; y += 2) set(0, y); break;
+    case "plus": for (const [x, y] of [[0, 0], [1, 0], [0, 1], [1, 1], [0, H - 1], [1, H - 1], [0, H - 2], [1, H - 2]]) set(x, y); break;
+    case "hourglass": for (let y = Math.floor(cy) - 1; y <= Math.ceil(cy) + 1; y++) set(0, y); set(1, Math.floor(cy)); set(1, Math.ceil(cy)); break;
+    case "windows": set(2, 2); set(2, H - 3); break;
+    case "diamond": for (let x = 0; x < W; x++) for (let y = 0; y < H; y++) if (Math.abs(x - cx) / (W / 2) + Math.abs(y - cy) / (H / 2) > 1.22) hole[x][y] = true; break;
+    case "heart":
+      set(0, H - 1); set(Math.floor(cx), H - 1);
+      set(0, 0); set(1, 0); set(2, 0); set(0, 1); set(1, 1); set(0, 2); break;
+    case "donut": for (let x = Math.floor(cx); x <= Math.ceil(cx); x++) for (let y = Math.floor(cy); y <= Math.ceil(cy); y++) hole[x][y] = true;
+      set(0, 0); set(0, H - 1); break;
+    case "islands": for (let y = 2; y <= H - 3; y++) for (let x = Math.floor(cx); x <= Math.ceil(cx); x++) hole[x][y] = true; break;
+  }
+  return hole;
+}
+// 每個非挖空、非障礙的格子，是否都能從上面（或斜上方）補到泡泡
+function allReachable(block, W, H, hole) {
+  const ok = grid2(W, H, false);
+  for (let y = H - 1; y >= 0; y--) for (let x = 0; x < W; x++) {
+    if (block[x][y] || (hole && hole[x][y])) continue;
+    let top = true; for (let yy = y + 1; yy < H; yy++) if (!hole || !hole[x][yy]) { top = false; break; }
+    if (top) { ok[x][y] = true; continue; }
+    ok[x][y] = (!block[x][y + 1] && !(hole && hole[x][y + 1]) && ok[x][y + 1]) || (x > 0 && ok[x - 1][y + 1]) || (x < W - 1 && ok[x + 1][y + 1]);
+  }
+  for (let x = 0; x < W; x++) for (let y = 0; y < H; y++) if (!block[x][y] && !(hole && hole[x][y]) && !ok[x][y]) return false;
+  return true;
+}
+function levelShape(n, t) {
+  const g = Math.floor((n - 1) / 5);                      // 每 5 關一組
+  const r = mulberry32((g * 40503) ^ 0x2c1b3c6d);
+  let W = 8, H = 8;
+  if (t >= 6 && t < 10) [W, H] = [[8, 8], [8, 9], [9, 9]][Math.floor(r() * 3)];
+  else if (t >= 10) [W, H] = [[9, 9], [9, 10], [8, 10]][Math.floor(r() * 3)];
+  const pool = []; for (const [minT, names] of SHAPE_POOLS) if (t >= minT) pool.push(...names);
+  // 越後面的形狀機率越高
+  const weights = pool.map((_, i) => 1 + i * 0.35);
+  let pick = r() * weights.reduce((a, b) => a + b, 0), name = pool[pool.length - 1];
+  for (let i = 0; i < pool.length; i++) { pick -= weights[i]; if (pick <= 0) { name = pool[i]; break; } }
+  if (n <= 5) name = "rect";
+  return { W, H, name };
+}
 function levelSpec(n, table) {
   const entry = table ? table[n - 1] : null;
   const t = Math.floor((n - 1) / PER_TIER), k = (n - 1) % PER_TIER;
   const rng = mulberry32((n * 2654435761) ^ 0x1b873593);
-  const W = t < 10 ? 8 : 9, H = t < 10 ? 8 : 9;
+  const shp = levelShape(n, t);
+  const { W, H } = shp;
+  const hole = shapeMask(shp.name, W, H);
+  // 同一組形狀裡，每關再隨機挖 0～2 個小缺口
+  if (n > 5) {
+    const nNotch = Math.floor(rng() * 3);
+    for (let i = 0; i < nNotch; i++) {
+      const y = 1 + Math.floor(rng() * (H - 2)), x = rng() < .7 ? 0 : 1;
+      if (hole[x][y]) continue;
+      hole[x][y] = hole[W - 1 - x][y] = true;
+      if (!allReachable(grid2(W, H, 0), W, H, hole)) hole[x][y] = hole[W - 1 - x][y] = false;
+    }
+  }
   const colors = t < 8 ? 5 : 6;
-  const ice = grid2(W, H, 0), stone = grid2(W, H, 0);
+  const ice = grid2(W, H, 0), stone = grid2(W, H, 0), cream = grid2(W, H, 0), syrup = grid2(W, H, 0), choc = grid2(W, H, 0), frost = grid2(W, H, 0);
+  let playable = 0; for (let x = 0; x < W; x++) for (let y = 0; y < H; y++) if (!hole[x][y]) playable++;
 
   // 這一區開放的目標種類
   const kinds = ["score", "collect"];
   if (t >= 1 || k >= 20) kinds.push("ice");
   if (t >= 2 || (t === 1 && k >= 10)) kinds.push("stone");
+  if (t >= 4) kinds.push("cream");
+  if (t >= 6) kinds.push("syrup");
+  if (t >= 8) kinds.push("choc");
+  if (t >= 9) kinds.push("frost");
   let main;
   if (n <= 3) main = ["score", "collect", "score"][n - 1];
   else if (t === 0 && k === 20) main = "ice";
   else if (t === 1 && k === 10) main = "stone";
+  else if (t === 4 && k === 0) main = "cream";
+  else if (t === 6 && k === 0) main = "syrup";
+  else if (t === 8 && k === 0) main = "choc";
+  else if (t === 9 && k === 0) main = "frost";
   else {
-    // 越後面，障礙類目標越常出現
-    const w = { score: 3, collect: 4, ice: 3 + t * 0.15, stone: 3 + t * 0.2 };
+    const w = { score: 3, collect: 4, ice: 3 + t * 0.15, stone: 3 + t * 0.15, cream: 3.5 + t * 0.12, syrup: 3.5 + t * 0.12, choc: 4 + t * 0.1, frost: 4 + t * 0.1 };
     let sum = 0; for (const kd of kinds) sum += w[kd];
     let r = rng() * sum; main = kinds[kinds.length - 1];
     for (const kd of kinds) { r -= w[kd]; if (r <= 0) { main = kd; break; } }
   }
+  if (main === "choc" && (shp.name === "islands" || shp.name === "donut")) main = "frost";
   const types = [main];
   if (t >= 8 && rng() < Math.min(0.55, 0.25 + (t - 8) * 0.03)) {
-    const others = kinds.filter(x => x !== main && x !== "score");
+    // 甜甜圈、雙島場地被隔開的區域多，巧克力擴散太難處理，不跟其他障礙混合
+    const others = kinds.filter(x => x !== main && x !== "score" && !(x === "choc" && (shp.name === "islands" || shp.name === "donut")));
     if (others.length) types.push(others[Math.floor(rng() * others.length)]);
   }
-
   const goals = [];
   const sym = (x) => W - 1 - x;
-  const both = types.includes("ice") && types.includes("stone") ? 0.6 : 1;   // 冰塊和石頭同時出現時，各自減量
-  if (types.includes("stone")) {
-    const count = Math.round(Math.min(14, 4 + t * 0.5 + k * 0.03) * both);
-    const hard = t >= 6 ? Math.min(0.5, (t - 5) * 0.05) : 0;
+  const nObst = types.filter(x => ["ice", "stone", "cream", "syrup", "choc", "frost"].includes(x)).length;
+  const both = (nObst > 1 ? 0.6 : 1) * (entry && entry[2] ? entry[2] : 1);   // entry[2]：校正後發現太難的關卡，障礙再減量
+  const blockGrid = () => { const b = grid2(W, H, 0); for (let x = 0; x < W; x++) for (let y = 0; y < H; y++) b[x][y] = stone[x][y] || cream[x][y] || syrup[x][y] || choc[x][y] || frost[x][y] ? 1 : 0; return b; };
+  // 放置不能移動的東西（石頭、奶油、糖漿），放完要確認每一格都補得到泡泡
+  function placeBlocks(grid, count, hpOf, maxRow) {
     let placed = 0, guard = 0;
-    while (placed < count && guard++ < 500) {
-      const x = Math.floor(rng() * W), y = Math.floor(rng() * (H - 3));
-      const xs = [x, sym(x)];
-      if (xs.some(xx => stone[xx][y])) continue;
-      const rowCount = stone.reduce((s, col) => s + (col[y] ? 1 : 0), 0);
-      if (rowCount + (x === sym(x) ? 1 : 2) > W - 3) continue;
-      const hp = rng() < hard ? 2 : 1;
-      for (const xx of new Set(xs)) stone[xx][y] = hp;
-      // 確認每個空格都還能從上面（或斜上方）補到泡泡，不行就撤回
-      if (!allReachable(stone, W, H)) { for (const xx of new Set(xs)) stone[xx][y] = 0; continue; }
-      placed += new Set(xs).size;
+    while (placed < count && guard++ < 600) {
+      const x = Math.floor(rng() * W), y = Math.floor(rng() * maxRow);
+      const xs = [...new Set([x, sym(x)])];
+      if (xs.some(xx => hole[xx][y] || stone[xx][y] || cream[xx][y] || syrup[xx][y] || choc[xx][y] || frost[xx][y])) continue;
+      const rowCount = blockGrid().reduce((sum, col) => sum + (col[y] ? 1 : 0), 0);
+      if (rowCount + xs.length > W - 3) continue;
+      const hp = hpOf();
+      for (const xx of xs) grid[xx][y] = hp;
+      if (!allReachable(blockGrid(), W, H, hole)) { for (const xx of xs) grid[xx][y] = 0; continue; }
+      placed += xs.length;
     }
+  }
+  if (types.includes("stone")) {
+    const count = Math.round(Math.min(14, 4 + t * 0.5 + k * 0.03) * both * playable / 64);
+    const hard = t >= 6 ? Math.min(0.5, (t - 5) * 0.05) : 0;
+    placeBlocks(stone, count, () => rng() < hard ? 2 : 1, H - 3);
     goals.push({ t: "stone" });
+  }
+  if (types.includes("cream")) {
+    // 奶油：最多 3 層，越後面越厚
+    const count = Math.round(Math.min(12, 4 + (t - 4) * 0.45 + k * 0.03) * both * playable / 64);
+    const p3 = Math.min(0.45, (t - 4) * 0.04), p2 = Math.min(0.5, 0.2 + (t - 4) * 0.03);
+    placeBlocks(cream, count, () => { const r = rng(); return r < p3 ? 3 : r < p3 + p2 ? 2 : 1; }, H - 2);
+    goals.push({ t: "cream" });
+  }
+  if (types.includes("syrup")) {
+    // 糖漿：黏住泡泡，最多 2 層
+    const count = Math.round(Math.min(14, 5 + (t - 6) * 0.5 + k * 0.03) * both * playable / 64);
+    const p2 = Math.min(0.55, 0.15 + (t - 6) * 0.04);
+    placeBlocks(syrup, count, () => rng() < p2 ? 2 : 1, H - 1);
+    goals.push({ t: "syrup" });
+  }
+  if (types.includes("choc")) {
+    // 巧克力：一開始不多，但沒消到就會擴散
+    const count = Math.round(Math.min(10, 4 + (t - 8) * 0.4 + k * 0.02) * both * playable / 64);
+    placeBlocks(choc, count, () => 1, H - 3);
+    goals.push({ t: "choc" });
+  }
+  if (types.includes("frost")) {
+    // 糖霜：包住泡泡，看不出顏色，1～2 層
+    const count = Math.round(Math.min(14, 6 + (t - 9) * 0.5 + k * 0.03) * both * playable / 64);
+    const p2 = Math.min(0.5, 0.15 + (t - 9) * 0.04);
+    placeBlocks(frost, count, () => rng() < p2 ? 2 : 1, H - 1);
+    goals.push({ t: "frost" });
   }
   if (types.includes("ice")) {
     const frac = Math.min(0.2, 0.12 + t * 0.004 + k * 0.0003) * both;
-    const count = Math.round(W * H * frac);
+    const count = Math.round(playable * frac);
     const dbl = t >= 5 ? Math.min(0.3, (t - 4) * 0.025) : 0;
     let placed = 0, guard = 0;
-    // 冰塊以對稱的圖案出現，比較好看
     while (placed < count && guard++ < 800) {
       const x = Math.floor(rng() * Math.ceil(W / 2)), y = Math.floor(rng() * H);
-      const xs = [x, sym(x)];
-      if (xs.some(xx => stone[xx][y] || ice[xx][y])) continue;
+      const xs = [...new Set([x, sym(x)])];
+      if (xs.some(xx => hole[xx][y] || stone[xx][y] || cream[xx][y] || syrup[xx][y] || choc[xx][y] || frost[xx][y] || ice[xx][y])) continue;
       const lay = rng() < dbl ? 2 : 1;
-      for (const xx of new Set(xs)) { ice[xx][y] = lay; placed++; }
+      for (const xx of xs) { ice[xx][y] = lay; placed++; }
     }
     goals.push({ t: "ice" });
   }
@@ -393,31 +517,27 @@ function levelSpec(n, table) {
     goals.push({ t: "score", n: (entry && types.length === 1) ? entry[1] : Math.round((2500 + t * 650 + k * 14) * (types.length === 1 ? 1 : 0.7) / 100) * 100 });
   }
   const moves = entry ? entry[0] : baseMoves(t);
-  return { n, tier: t, k, W, H, colors, ice, stone, goals, moves };
+  return { n, tier: t, k, W, H, colors, hole, ice, stone, cream, syrup, choc, frost, goals, moves, shape: shp.name };
 }
 
-function allReachable(stone, W, H) {
-  const ok = grid2(W, H, false);
-  for (let y = H - 1; y >= 0; y--) for (let x = 0; x < W; x++) {
-    if (stone[x][y]) continue;
-    if (y === H - 1) { ok[x][y] = true; continue; }
-    ok[x][y] = (!stone[x][y + 1] && ok[x][y + 1]) || (x > 0 && ok[x - 1][y + 1]) || (x < W - 1 && ok[x + 1][y + 1]);
-  }
-  for (let x = 0; x < W; x++) for (let y = 0; y < H; y++) if (!stone[x][y] && !ok[x][y]) return false;
-  return true;
-}
 
 // ---------- 盤面狀態 ----------
 function newState(spec, seed) {
   const S = {
     W: spec.W, H: spec.H, colors: spec.colors, rng: mulberry32(seed >>> 0),
     cell: grid2(spec.W, spec.H, null), ice: spec.ice.map(c => c.slice()), stone: spec.stone.map(c => c.slice()),
+    hole: spec.hole || grid2(spec.W, spec.H, false), cream: (spec.cream || grid2(spec.W, spec.H, 0)).map(c => c.slice()),
+    syrup: (spec.syrup || grid2(spec.W, spec.H, 0)).map(c => c.slice()),
+    choc: (spec.choc || grid2(spec.W, spec.H, 0)).map(c => c.slice()), frost: (spec.frost || grid2(spec.W, spec.H, 0)).map(c => c.slice()),
+    chocHit: false,
     score: 0, collected: new Array(7).fill(0), idc: 1,
     want: { stone: spec.goals.some(g => g.t === "stone"), ice: spec.goals.some(g => g.t === "ice"),
+            cream: spec.goals.some(g => g.t === "cream"), syrup: spec.goals.some(g => g.t === "syrup"),
+            choc: spec.goals.some(g => g.t === "choc"), frost: spec.goals.some(g => g.t === "frost"),
             colors: spec.goals.filter(g => g.t === "collect").map(g => g.c) },
   };
   for (let x = 0; x < S.W; x++) for (let y = 0; y < S.H; y++) {
-    if (S.stone[x][y]) continue;
+    if (blocked(S, x, y)) continue;
     let c, guard = 0;
     do { c = Math.floor(S.rng() * S.colors); } while (guard++ < 20 && makesLine(S, x, y, c));
     S.cell[x][y] = { id: S.idc++, c, sp: "" };
@@ -439,12 +559,18 @@ function cloneState(S, rng) {
     W: S.W, H: S.H, colors: S.colors, rng: rng || S.rng,
     cell: S.cell.map(col => col.map(b => b && { id: b.id, c: b.c, sp: b.sp })),
     ice: S.ice.map(c => c.slice()), stone: S.stone.map(c => c.slice()),
+    hole: S.hole, cream: S.cream.map(c => c.slice()), syrup: S.syrup.map(c => c.slice()),
+    choc: S.choc.map(c => c.slice()), frost: S.frost.map(c => c.slice()), chocHit: S.chocHit,
     score: S.score, collected: S.collected.slice(), idc: S.idc, want: S.want,
   };
 }
-const inB = (S, x, y) => x >= 0 && y >= 0 && x < S.W && y < S.H;
-const bub = (S, x, y) => inB(S, x, y) ? S.cell[x][y] : null;
-const isEmpty = (S, x, y) => !S.stone[x][y] && !S.cell[x][y];
+function inB(S, x, y) { return x >= 0 && y >= 0 && x < S.W && y < S.H; }
+function bub(S, x, y) { return inB(S, x, y) ? S.cell[x][y] : null; }
+// 不能放泡泡的格子：挖空、石頭、奶油
+function blocked(S, x, y) { return S.hole[x][y] || S.stone[x][y] > 0 || S.cream[x][y] > 0 || S.choc[x][y] > 0; }
+function isEmpty(S, x, y) { return !blocked(S, x, y) && !S.cell[x][y]; }
+function locked(S, x, y) { return S.syrup[x][y] > 0 || S.frost[x][y] > 0; }
+function frosted(S, x, y) { return S.frost[x][y] > 0; }
 
 function newBubble(S) { return { id: S.idc++, c: Math.floor(S.rng() * S.colors), sp: "" }; }
 
@@ -455,9 +581,9 @@ function findComps(S) {
     let x = 0;
     while (x < S.W) {
       const b = S.cell[x][y];
-      if (!b || b.c < 0) { x++; continue; }
+      if (!b || b.c < 0 || frosted(S, x, y)) { x++; continue; }
       let e = x + 1;
-      while (e < S.W && S.cell[e][y] && S.cell[e][y].c === b.c) e++;
+      while (e < S.W && S.cell[e][y] && S.cell[e][y].c === b.c && !frosted(S, e, y)) e++;
       if (e - x >= 3) { const cs = []; for (let i = x; i < e; i++) cs.push([i, y]); lines.push({ cells: cs, c: b.c, len: e - x, dir: "h" }); }
       x = e;
     }
@@ -466,9 +592,9 @@ function findComps(S) {
     let y = 0;
     while (y < S.H) {
       const b = S.cell[x][y];
-      if (!b || b.c < 0) { y++; continue; }
+      if (!b || b.c < 0 || frosted(S, x, y)) { y++; continue; }
       let e = y + 1;
-      while (e < S.H && S.cell[x][e] && S.cell[x][e].c === b.c) e++;
+      while (e < S.H && S.cell[x][e] && S.cell[x][e].c === b.c && !frosted(S, x, e)) e++;
       if (e - y >= 3) { const cs = []; for (let i = y; i < e; i++) cs.push([x, i]); lines.push({ cells: cs, c: b.c, len: e - y, dir: "v" }); }
       y = e;
     }
@@ -476,8 +602,8 @@ function findComps(S) {
   // 2×2 正方形
   for (let x = 0; x < S.W - 1; x++) for (let y = 0; y < S.H - 1; y++) {
     const b = S.cell[x][y];
-    if (!b || b.c < 0) continue;
-    const same = (xx, yy) => { const o = S.cell[xx][yy]; return o && o.c === b.c; };
+    if (!b || b.c < 0 || frosted(S, x, y)) continue;
+    const same = (xx, yy) => { const o = S.cell[xx][yy]; return o && o.c === b.c && !frosted(S, xx, yy); };
     if (same(x + 1, y) && same(x, y + 1) && same(x + 1, y + 1))
       lines.push({ cells: [[x, y], [x + 1, y], [x, y + 1], [x + 1, y + 1]], c: b.c, len: 0, dir: "s" });
   }
@@ -504,7 +630,7 @@ function findComps(S) {
 
 function lineThrough(S, x, y) {
   const b = bub(S, x, y); if (!b || b.c < 0) return false;
-  const same = (xx, yy) => { const o = bub(S, xx, yy); return o && o.c === b.c; };
+  const same = (xx, yy) => { const o = bub(S, xx, yy); return o && o.c === b.c && !frosted(S, xx, yy); };
   let n = 1, i = x - 1; while (same(i, y)) { n++; i--; } i = x + 1; while (same(i, y)) { n++; i++; }
   if (n >= 3) return true;
   n = 1; i = y - 1; while (same(x, i)) { n++; i--; } i = y + 1; while (same(x, i)) { n++; i++; }
@@ -517,6 +643,7 @@ function doSwap(S, a, b) { const t = S.cell[a[0]][a[1]]; S.cell[a[0]][a[1]] = S.
 function isValidSwap(S, a, b) {
   const A = bub(S, a[0], a[1]), B = bub(S, b[0], b[1]);
   if (!A || !B) return false;
+  if (locked(S, a[0], a[1]) || locked(S, b[0], b[1])) return false;
   if (A.sp && B.sp) return true;
   if (A.sp === "rainbow" || B.sp === "rainbow") return true;
   if (A.c === B.c) return false;
@@ -554,7 +681,9 @@ function planeTarget(S, avoid) {
   for (let x = 0; x < S.W; x++) for (let y = 0; y < S.H; y++) {
     if (avoid && avoid.has(x * 16 + y)) continue;
     const b = S.cell[x][y];
-    if (S.want.stone && S.stone[x][y]) tiers[0].push([x, y]);
+    if (S.hole[x][y]) continue;
+    if ((S.want.stone && S.stone[x][y]) || (S.want.cream && S.cream[x][y]) || (S.want.syrup && S.syrup[x][y])
+        || (S.want.choc && S.choc[x][y]) || (S.want.frost && S.frost[x][y])) tiers[0].push([x, y]);
     else if (S.want.ice && S.ice[x][y] && b) tiers[1].push([x, y]);
     else if (b && S.want.colors.includes(b.c)) tiers[2].push([x, y]);
     else if (b) tiers[3].push([x, y]);
@@ -571,15 +700,18 @@ function processClear(S, seeds, opts) {
   const queued = new Set(), queue = [];
   const keep = new Set((opts.creations || []).map(cr => cr.x * 16 + cr.y));
   const push = (x, y) => {
-    if (!inB(S, x, y)) return; const k = x * 16 + y;
+    if (!inB(S, x, y) || S.hole[x][y]) return; const k = x * 16 + y;
     if (queued.has(k)) return; queued.add(k); queue.push([x, y]);
   };
   const hitStones = new Set();
+  info.cream = []; info.syrup = []; info.choc = []; info.frost = [];
   const hitStone = (x, y) => {
     const k = x * 16 + y;
-    if (!inB(S, x, y) || !S.stone[x][y] || hitStones.has(k)) return;
-    hitStones.add(k); S.stone[x][y]--; S.score += PTS.stone;
-    info.stone.push([x, y, S.stone[x][y]]);
+    if (!inB(S, x, y) || hitStones.has(k)) return;
+    if (S.stone[x][y]) { hitStones.add(k); S.stone[x][y]--; S.score += PTS.stone; info.stone.push([x, y, S.stone[x][y]]); }
+    else if (S.cream[x][y]) { hitStones.add(k); S.cream[x][y]--; S.score += PTS.stone; info.cream.push([x, y, S.cream[x][y]]); }
+    else if (S.choc[x][y]) { hitStones.add(k); S.choc[x][y] = 0; S.chocHit = true; S.score += PTS.stone; info.choc.push([x, y, 0]); }
+    else if (S.frost[x][y]) { hitStones.add(k); S.frost[x][y]--; S.score += PTS.ice; info.frost.push([x, y, S.frost[x][y]]); }
   };
   const breakIce = (x, y) => {
     if (S.ice[x][y] > 0) { S.ice[x][y]--; S.score += PTS.ice; info.ice.push([x, y, S.ice[x][y]]); }
@@ -589,8 +721,10 @@ function processClear(S, seeds, opts) {
   while (queue.length) {
     const [x, y] = queue.shift();
     const k = x * 16 + y;
-    if (S.stone[x][y]) { hitStone(x, y); continue; }
+    if (S.stone[x][y] || S.cream[x][y] || S.choc[x][y] || S.frost[x][y]) { hitStone(x, y); continue; }
     if (keep.has(k)) continue;
+    // 糖漿：融掉一層，泡泡留著
+    if (S.syrup[x][y] > 0) { S.syrup[x][y]--; S.score += PTS.ice; info.syrup.push([x, y, S.syrup[x][y]]); continue; }
     breakIce(x, y);
     const b = S.cell[x][y];
     if (!b) continue;
@@ -636,7 +770,7 @@ function matchPhase(S, hot, mult) {
     else if (cp.hasSq) sp = "plane";
     let pos = null;
     if (sp) {
-      const cand = [...cp.cells.values()].filter(([x, y]) => !S.cell[x][y].sp);
+      const cand = [...cp.cells.values()].filter(([x, y]) => !S.cell[x][y].sp && !S.syrup[x][y] && !S.frost[x][y]);
       if (hot) for (const h of hot) if (cand.some(([x, y]) => x === h[0] && y === h[1])) { pos = h; break; }
       if (!pos && cand.length) {
         if (cp.hasH && cp.hasV) {  // L、T 型：放在交叉點
@@ -722,13 +856,16 @@ function gravityPhase(S) {
     for (let x = 0; x < S.W; x++) for (let y = 0; y < S.H; y++) {
       if (!isEmpty(S, x, y)) continue;
       for (let y2 = y + 1; y2 < S.H; y2++) {
-        if (S.stone[x][y2]) break;
+        if (S.hole[x][y2]) continue;                 // 挖空的格子：泡泡直接穿過去
+        if (blocked(S, x, y2) || locked(S, x, y2)) break;
         const b = S.cell[x][y2];
         if (b) { S.cell[x][y] = b; S.cell[x][y2] = null; changed = true; break; }
       }
     }
-    for (let x = 0; x < S.W; x++) if (isEmpty(S, x, S.H - 1)) {
-      const b = newBubble(S); S.cell[x][S.H - 1] = b; spawned.push({ id: b.id, x }); changed = true;
+    // 每一欄最上面（不是挖空）的那一格補新泡泡
+    for (let x = 0; x < S.W; x++) {
+      let top = S.H - 1; while (top >= 0 && S.hole[x][top]) top--;
+      if (top >= 0 && isEmpty(S, x, top)) { const b = newBubble(S); S.cell[x][top] = b; spawned.push({ id: b.id, x, y: top }); changed = true; }
     }
     if (changed) continue;
     // 石頭底下的空格：從斜上方滑進來
@@ -736,7 +873,7 @@ function gravityPhase(S) {
       if (!isEmpty(S, x, y)) continue;
       for (const dx of (S.rng() < .5 ? [-1, 1] : [1, -1])) {
         const sx = x + dx, b = bub(S, sx, y + 1);
-        if (b) { S.cell[x][y] = b; S.cell[sx][y + 1] = null; changed = true; break outer; }
+        if (b && !locked(S, sx, y + 1)) { S.cell[x][y] = b; S.cell[sx][y + 1] = null; changed = true; break outer; }
       }
     }
   }
@@ -744,10 +881,11 @@ function gravityPhase(S) {
 }
 
 // 沒有可以消的組合時，重新洗牌
-function ensureMoves(S) {
+function ensureMoves(S, depth = 0) {
   if (validMoves(S).length) return false;
+  if (depth > 6) return false;   // 盤面被障礙塞滿、怎麼洗都沒有可以走的步：放棄（遊戲會顯示「沒有可以走的步」）
   const pos = [], bs = [];
-  for (let x = 0; x < S.W; x++) for (let y = 0; y < S.H; y++) if (S.cell[x][y]) { pos.push([x, y]); bs.push(S.cell[x][y]); }
+  for (let x = 0; x < S.W; x++) for (let y = 0; y < S.H; y++) if (S.cell[x][y] && !locked(S, x, y)) { pos.push([x, y]); bs.push(S.cell[x][y]); }
   for (let tries = 0; tries < 200; tries++) {
     shuffleArr(bs, S.rng);
     pos.forEach(([x, y], i) => { S.cell[x][y] = bs[i]; });
@@ -755,16 +893,34 @@ function ensureMoves(S) {
   }
   // 實在洗不出來就換顏色
   for (const b of bs) if (!b.sp) b.c = Math.floor(S.rng() * S.colors);
-  if (findComps(S).length || !validMoves(S).length) return ensureMoves(S);
+  if (findComps(S).length || !validMoves(S).length) return ensureMoves(S, depth + 1);
   return true;
+}
+
+// 巧克力擴散：這一步如果沒有打到任何巧克力，就吃掉旁邊一顆普通泡泡
+function chocSpread(S) {
+  const hit = S.chocHit; S.chocHit = false;
+  if (hit) return null;
+  const cands = [];
+  for (let x = 0; x < S.W; x++) for (let y = 0; y < S.H; y++) if (S.choc[x][y])
+    for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+      const nx = x + dx, ny = y + dy, b = bub(S, nx, ny);
+      if (b && !b.sp && !locked(S, nx, ny) && !S.ice[nx][ny]) cands.push([nx, ny]);
+    }
+  if (!cands.length) return null;
+  const [x, y] = cands[Math.floor(S.rng() * cands.length)];
+  const b = S.cell[x][y]; S.cell[x][y] = null; S.choc[x][y] = 1;
+  return { x, y, id: b.id };
 }
 
 // 不含動畫的完整一步
 function playMove(S, a, b) {
+  S.chocHit = false;
   doSwap(S, a, b);
   let info = comboPhase(S, a, b), mult = 1;
   if (!info) info = matchPhase(S, [a, b], mult);
   while (info) { gravityPhase(S); mult++; info = matchPhase(S, null, mult); }
+  chocSpread(S);
   ensureMoves(S);
 }
 
@@ -776,10 +932,14 @@ function goalProgress(S, spec) {
     let left = 0;
     if (g.t === "ice") for (const col of S.ice) for (const v of col) left += v;
     if (g.t === "stone") for (const col of S.stone) for (const v of col) left += v;
+    if (g.t === "cream") for (const col of S.cream) for (const v of col) left += v;
+    if (g.t === "syrup") for (const col of S.syrup) for (const v of col) left += v;
+    if (g.t === "choc") for (const col of S.choc) for (const v of col) left += v;
+    if (g.t === "frost") for (const col of S.frost) for (const v of col) left += v;
     return { ...g, left };
   });
 }
-const goalsDone = (S, spec) => goalProgress(S, spec).every(g => g.left === 0);
+function goalsDone(S, spec) { return goalProgress(S, spec).every(g => g.left === 0); }
 
 // 評估盤面離目標還有多遠（越小越好），自動試玩和求救都用這個
 function remaining(S, spec) {
@@ -788,6 +948,8 @@ function remaining(S, spec) {
     if (g.t === "score") v += g.left / 25;
     else if (g.t === "collect") v += g.left * 4;
     else if (g.t === "ice") v += g.left * 6;
+    else if (g.t === "syrup" || g.t === "frost") v += g.left * 7;
+    else if (g.t === "choc") v += g.left * 10;
     else v += g.left * 8;
   }
   let sp = 0; for (const col of S.cell) for (const b of col) if (b && b.sp) sp += b.sp === "rainbow" ? 6 : b.sp === "bomb" ? 4 : b.sp === "plane" ? 3.5 : 3;
@@ -828,9 +990,10 @@ function botFixed(spec, seed, moves) {
   for (let m = 1; m <= moves; m++) { const mv = bestMove(S, spec, rng, HUMAN); if (!mv) break; playMove(S, mv[0], mv[1]); }
   return S;
 }
+// ==LOGIC END==
 
 // 自動試玩校正出的每關 [步數, 目標數量]
-const CAL = [[18,6700],[18,29],[18,6200],[18,38],[18,5900],[18,27],[18,36],[18,33],[18,6000],[18,8000],[18,5300],[18,31],[18,7900],[18,33],[18,35],[18,31],[18,33],[18,6300],[18,30],[18,5200],[18,0],[18,29],[18,5900],[18,29],[18,28],[18,5900],[18,4800],[12,0],[18,0],[17,0],[18,6300],[18,30],[18,27],[18,6800],[18,22],[18,0],[22,0],[19,0],[18,5600],[18,5800],[18,6200],[18,29],[18,32],[13,0],[18,32],[15,0],[16,0],[18,36],[18,6700],[20,0],[18,6200],[18,30],[12,0],[18,5200],[18,29],[18,5400],[18,0],[18,6700],[13,0],[14,0],[12,0],[18,33],[18,6900],[13,0],[18,28],[18,4800],[18,6800],[18,7300],[12,0],[12,0],[18,7200],[18,23],[12,0],[12,0],[15,0],[12,0],[12,0],[18,6500],[18,30],[18,22],[18,36],[18,28],[12,0],[12,0],[18,5000],[18,34],[12,0],[12,0],[18,31],[12,0],[18,27],[18,25],[12,0],[18,6500],[18,26],[12,0],[18,6500],[18,5600],[18,32],[18,6900],[19,39],[12,0],[19,5500],[19,30],[19,45],[16,0],[19,30],[19,37],[19,6500],[12,0],[19,30],[19,33],[19,26],[13,0],[19,29],[12,0],[19,32],[19,35],[19,36],[19,6200],[12,0],[19,40],[19,26],[16,0],[16,0],[12,0],[19,7100],[15,0],[19,6400],[12,0],[19,38],[12,0],[19,38],[19,6600],[19,38],[14,0],[19,6900],[19,10500],[19,7300],[19,37],[16,0],[19,5800],[19,29],[19,7500],[19,35],[19,8300],[19,36],[19,7200],[19,7200],[12,0],[12,0],[15,0],[19,6000],[19,8200],[19,24],[19,6500],[19,7800],[21,0],[12,0],[19,33],[12,0],[18,0],[19,33],[15,0],[19,41],[13,0],[19,36],[19,44],[12,0],[12,0],[19,36],[12,0],[12,0],[19,7800],[13,0],[19,44],[19,8900],[12,0],[16,0],[12,0],[19,40],[19,9500],[12,0],[19,35],[19,35],[19,34],[13,0],[12,0],[19,6800],[19,42],[19,39],[19,39],[19,40],[13,0],[17,0],[19,39],[12,0],[19,8100],[19,34],[19,31],[19,35],[12,0],[12,0],[12,0],[19,7500],[19,35],[21,0],[19,33],[17,0],[12,0],[12,0],[12,0],[19,7600],[19,7400],[12,0],[19,33],[12,0],[19,24],[19,7100],[19,28],[13,0],[19,39],[19,30],[19,31],[12,0],[19,27],[19,31],[14,0],[19,6200],[12,0],[19,8600],[19,25],[19,29],[14,0],[12,0],[12,0],[19,7500],[15,0],[12,0],[19,37],[12,0],[12,0],[12,0],[12,0],[12,0],[19,7700],[16,0],[19,8200],[19,8000],[19,39],[20,35],[12,0],[20,34],[20,8600],[20,9800],[20,34],[12,0],[12,0],[20,8100],[12,0],[20,9500],[12,0],[12,0],[18,0],[14,0],[20,7300],[20,9100],[20,8400],[17,0],[12,0],[20,40],[15,0],[20,8300],[16,0],[20,8400],[20,31],[12,0],[20,29],[12,0],[20,9500],[13,0],[20,38],[12,0],[20,36],[12,0],[13,0],[20,9900],[12,0],[12,0],[12,0],[12,0],[12,0],[16,0],[14,0],[12,0],[20,8200],[15,0],[20,28],[12,0],[12,0],[20,7800],[17,0],[14,0],[12,0],[20,8500],[17,0],[12,0],[20,40],[20,32],[16,0],[14,0],[20,33],[20,32],[20,8400],[20,0],[13,0],[12,0],[20,24],[20,32],[20,42],[20,9200],[12,0],[20,33],[20,8500],[12,0],[20,8100],[12,0],[20,8600],[20,31],[20,33],[20,33],[12,0],[14,0],[20,7300],[20,8400],[20,9200],[12,0],[20,37],[13,0],[12,0],[20,8900],[20,11200],[20,37],[20,42],[20,43],[12,0],[12,0],[20,39],[20,9400],[12,0],[12,0],[12,0],[20,37],[12,0],[12,0],[20,38],[28,0],[15,0],[20,9000],[15,0],[20,40],[12,0],[20,8700],[12,0],[20,40],[20,39],[12,0],[20,10100],[20,10000],[12,0],[20,34],[15,0],[12,0],[12,0],[20,35],[12,0],[20,10700],[20,39],[20,42],[12,0],[12,0],[12,0],[12,0],[12,0],[12,0],[20,36],[20,32],[20,30],[16,0],[20,11400],[12,0],[12,0],[12,0],[15,0],[12,0],[20,37],[20,8400],[20,11300],[21,0],[13,0],[20,13],[20,0],[24,0],[25,0],[23,0],[20,24],[20,5900],[21,0],[20,19],[16,0],[20,5400],[20,5300],[20,6900],[20,0],[13,0],[12,0],[20,0],[24,0],[20,21],[26,0],[19,0],[13,0],[24,0],[20,5800],[22,0],[25,0],[13,0],[26,0],[32,0],[21,0],[18,0],[28,0],[21,0],[20,5700],[20,19],[20,5700],[22,0],[20,20],[20,4700],[20,17],[24,0],[22,0],[20,19],[20,20],[27,0],[15,0],[18,0],[18,0],[20,22],[31,0],[24,0],[21,7000],[21,5600],[21,4700],[21,6600],[23,0],[18,0],[12,0],[26,0],[27,0],[18,0],[21,5100],[17,0],[13,0],[21,5200],[19,0],[20,0],[23,0],[29,0],[20,0],[33,0],[34,0],[13,0],[21,23],[20,0],[21,6700],[18,0],[29,0],[36,0],[21,4200],[23,0],[21,18],[13,0],[12,0],[30,0],[22,0],[32,0],[20,0],[34,0],[21,4200],[19,0],[21,4700],[21,5400],[17,0],[21,5900],[27,0],[25,0],[35,0],[15,0],[21,20],[21,5800],[15,0],[31,0],[26,0],[20,0],[22,0],[20,0],[12,0],[31,0],[21,21],[19,0],[21,0],[27,0],[21,24],[21,7300],[20,0],[20,0],[21,20],[21,6900],[21,27],[21,24],[21,24],[26,0],[17,0],[12,0],[16,0],[27,0],[26,0],[31,0],[21,23],[17,0],[18,0],[21,0],[12,0],[14,0],[23,0],[22,0],[21,27],[23,0],[21,7400],[21,0],[24,0],[21,26],[15,0],[21,24],[21,0],[21,30],[18,0],[24,0],[23,0],[20,0],[20,0],[22,0],[27,0],[20,0],[16,0],[24,0],[29,0],[23,0],[12,0],[16,0],[21,6300],[23,0],[27,0],[22,0],[26,0],[24,0],[21,28],[25,0],[23,0],[21,30],[21,7400],[12,0],[17,0],[15,0],[26,0],[23,0],[25,0],[20,0],[21,27],[19,0],[23,0],[16,0],[27,0],[16,0],[21,0],[21,7900],[23,0],[18,0],[21,0],[19,0],[21,27],[26,0],[29,0],[15,0],[19,0],[26,0],[21,5200],[16,0],[30,0],[36,0],[22,7700],[21,0],[30,0],[22,0],[22,23],[16,0],[15,0],[25,0],[18,0],[16,0],[22,8900],[21,0],[14,0],[26,0],[19,0],[22,25],[14,0],[26,0],[19,0],[22,0],[22,27],[22,21],[26,0],[22,26],[22,29],[22,0],[22,0],[24,0],[18,0],[23,0],[20,0],[22,26],[22,27],[37,0],[22,6100],[15,0],[21,0],[17,0],[29,0],[19,0],[14,0],[35,0],[25,0],[22,7500],[20,0],[21,0],[20,0],[29,0],[25,0],[22,5500],[24,0],[31,0],[21,0],[12,0],[16,0],[23,0],[18,0],[21,0],[18,0],[12,0],[27,0],[15,0],[24,0],[15,0],[27,0],[27,0],[16,0],[23,0],[18,0],[22,8200],[21,0],[22,7800],[17,0],[22,0],[20,0],[22,8100],[34,0],[28,0],[14,0],[36,0],[30,0],[30,0],[15,0],[25,0],[23,0],[20,0],[30,0],[22,8300],[25,0],[22,0],[24,0],[26,0],[22,25],[24,0],[20,0],[27,0],[25,0],[22,0],[23,0],[22,7800],[22,7100],[24,0],[22,26],[15,0],[25,0],[28,0],[23,0],[24,0],[22,0],[22,25],[26,0],[31,0],[22,0],[15,0],[25,0],[21,0],[22,7400],[20,0],[22,0],[21,0],[24,0],[32,0],[23,0],[19,0],[15,0],[21,0],[23,0],[22,0],[21,0],[22,0],[16,0],[23,0],[16,0],[19,0],[20,0],[32,0],[27,0],[24,0],[19,0],[22,0],[19,0],[12,0],[16,0],[24,0],[22,24],[18,0],[22,7100],[24,0],[14,0],[28,0],[23,8000],[30,0],[32,0],[16,0],[23,10200],[22,0],[20,0],[20,0],[23,31],[28,0],[15,0],[25,0],[24,0],[23,8900],[23,30],[21,0],[25,0],[20,0],[22,0],[23,26],[23,0],[19,0],[17,0],[27,0],[20,0],[26,0],[23,22],[28,0],[23,26],[17,0],[18,0],[22,0],[26,0],[20,0],[12,0],[30,0],[29,0],[20,0],[17,0],[22,0],[28,0],[29,0],[19,0],[25,0],[16,0],[30,0],[23,9400],[22,0],[18,0],[24,0],[16,0],[21,0],[19,0],[18,0],[23,29],[24,0],[23,34],[24,0],[32,0],[23,0],[12,0],[15,0],[15,0],[24,0],[12,0],[15,0],[18,0],[16,0],[29,0],[23,0],[16,0],[28,0],[17,0],[19,0],[25,0],[18,0],[34,0],[27,0],[23,9500],[19,0],[34,0],[24,0],[23,29],[25,0],[31,0],[26,0],[15,0],[21,0],[27,0],[28,0],[29,0],[21,0],[21,0],[16,0],[29,0],[23,8000],[23,0],[23,7500],[36,0],[27,0],[27,0],[21,0],[19,0],[22,0],[23,9500],[18,0],[23,31],[28,0],[20,0],[16,0],[25,0],[23,30],[23,8700],[28,0],[18,0],[18,0],[27,0],[22,0],[13,0],[21,0],[23,32],[26,0],[30,0],[23,30],[21,0],[23,25],[15,0],[19,0],[35,0],[23,31],[23,0],[35,0],[26,0],[23,34],[22,0],[29,0],[17,0],[34,0],[23,7400],[23,9000],[23,10000],[22,0],[23,22],[22,0],[19,0],[24,0],[23,9700],[24,0],[24,0],[19,0],[14,0],[24,0],[13,0],[19,0],[23,9400],[23,32],[27,0],[36,0],[27,0],[20,0],[21,0],[31,0],[12,0],[20,0],[23,9300],[30,0],[33,0],[22,0],[28,0],[17,0],[21,0],[22,0],[19,0],[17,0],[24,0],[16,0],[16,0],[20,0],[22,0],[22,0],[21,0],[14,0],[23,10500],[23,11400],[22,0],[23,0],[23,32],[26,0],[27,0],[21,0],[24,0],[21,0],[21,0],[21,0],[22,0],[23,28],[22,0],[28,0],[23,33],[16,0],[24,35],[24,10400],[16,0],[24,0],[18,0],[17,0],[16,0],[25,0],[18,0],[17,0],[21,0],[24,8800],[15,0],[24,34],[24,11600],[18,0],[19,0],[24,11200],[26,0],[24,32],[21,0],[22,0],[23,0],[21,0],[32,0],[17,0],[18,0],[29,0],[27,0],[19,0],[30,0],[33,0],[24,9900],[21,0],[21,0],[15,0],[18,0],[17,0],[23,0],[17,0],[19,0],[25,0],[32,0],[21,0],[23,0],[21,0],[20,0],[24,0],[24,0]];
+const CAL = [[18,6700],[18,29],[18,6200],[18,38],[18,5900],[18,24],[18,5100],[18,5400],[18,25],[18,27],[18,33],[18,7700],[18,28],[18,5100],[18,25],[18,29],[18,5600],[18,27],[18,27],[18,32],[14,0],[18,4900],[14,0],[15,0],[18,25],[18,0],[18,27],[14,0],[12,0],[18,29],[18,34],[18,20],[18,5500],[18,32],[18,6200],[14,0],[18,4700],[18,33],[12,0],[13,0],[20,0],[13,0],[18,23],[18,6300],[14,0],[18,4200],[18,6300],[18,33],[12,0],[18,5100],[18,6000],[18,33],[17,0],[18,30],[18,25],[18,29],[13,0],[18,30],[15,0],[25,0],[12,0],[15,0],[18,4700],[12,0],[18,21],[12,0],[18,25],[18,28],[12,0],[12,0],[12,0],[15,0],[18,32],[15,0],[18,6100],[12,0],[12,0],[18,23],[18,6700],[18,30],[18,23],[18,22],[12,0],[18,27],[18,24],[12,0],[18,4900],[18,5900],[18,5200],[18,29],[14,0],[18,25],[12,0],[18,6500],[12,0],[12,0],[15,0],[18,6000],[12,0],[18,27],[18,0],[19,7200],[12,0],[19,29],[12,0],[19,29],[19,5200],[19,31],[12,0],[15,0],[19,30],[19,29],[19,5000],[19,31],[19,27],[19,27],[12,0],[12,0],[19,5700],[12,0],[19,7300],[19,9900],[19,32],[19,36],[13,0],[21,0],[12,0],[19,7100],[19,6000],[12,0],[12,0],[12,0],[19,7400],[19,7800],[19,38],[19,3600],[19,25],[16,0],[12,0],[14,0],[19,28],[13,0],[12,0],[12,0],[19,29],[19,6900],[18,0],[19,30],[12,0],[21,0],[12,0],[19,6000],[15,0],[19,6500],[19,0],[12,0],[19,5900],[12,0],[12,0],[19,36],[19,5400],[19,34],[19,30],[12,0],[19,32],[19,5600],[19,22],[13,0],[20,0],[19,24],[20,0],[15,0],[12,0],[12,0],[19,9400],[13,0],[18,0],[19,28],[19,19],[19,20],[19,31],[12,0],[19,7200],[19,6100],[12,0],[19,0],[19,5100],[15,0],[12,0],[19,4800],[19,38],[19,32],[12,0],[12,0],[19,6400],[19,35],[19,7600],[12,0],[18,0],[12,0],[12,0],[19,6000],[12,0],[12,0],[19,24],[12,0],[19,28],[12,0],[12,0],[12,0],[12,0],[19,23],[19,5300],[12,0],[19,24],[12,0],[12,0],[19,5900],[19,30],[16,0],[19,34],[19,8500],[19,30],[19,36],[19,32],[12,0],[12,0],[19,6200],[12,0],[19,5600],[19,5500],[12,0],[19,6800],[19,5500],[19,27],[16,0],[19,5000],[19,22],[19,24],[19,20],[19,22],[20,0],[19,4300],[19,4900],[16,0],[19,25],[12,0],[12,0],[19,7100],[19,6000],[12,0],[15,0],[13,0],[13,0],[16,0],[12,0],[20,5900],[14,0],[12,0],[15,0],[14,0],[12,0],[20,6200],[20,6000],[12,0],[17,0],[12,0],[20,26],[12,0],[13,0],[20,27],[20,5400],[21,0],[20,21],[20,6000],[18,0],[12,0],[12,0],[20,28],[20,9100],[20,6100],[12,0],[13,0],[20,5300],[12,0],[13,0],[12,0],[15,0],[20,8800],[20,26],[20,19],[20,4000],[20,0],[20,23],[12,0],[16,0],[12,0],[26,0],[12,0],[18,0],[12,0],[12,0],[13,0],[14,0],[20,34],[12,0],[21,0],[12,0],[12,0],[12,0],[12,0],[12,0],[12,0],[12,0],[25,0],[21,0],[13,0],[20,8300],[12,0],[20,27],[16,0],[20,7400],[17,0],[12,0],[18,0],[20,30],[20,31],[12,0],[21,0],[20,6800],[12,0],[20,4500],[20,21],[20,22],[14,0],[12,0],[12,0],[20,31],[12,0],[20,31],[12,0],[12,0],[14,0],[20,33],[20,9200],[20,33],[20,27],[12,0],[12,0],[20,29],[20,37],[13,0],[13,0],[23,0],[12,0],[20,32],[20,34],[20,10600],[12,0],[12,0],[12,0],[12,0],[12,0],[20,34],[12,0],[18,0],[12,0],[23,0],[18,0],[31,0],[12,0],[20,37],[12,0],[12,0],[12,0],[12,0],[12,0],[20,41],[13,0],[13,0],[17,0],[20,0],[18,0],[29,0],[20,24],[20,14200],[15,0],[20,11600],[16,0],[17,0],[12,0],[12,0],[16,0],[15,0],[20,26],[20,8200],[20,34],[12,0],[20,0],[13,0],[16,0],[21,0],[23,0],[24,0],[20,17],[20,15],[19,0],[20,0],[21,0],[12,0],[19,0],[12,0],[12,0],[20,15],[12,0],[20,21],[12,0,0.6],[20,0],[30,0],[17,0],[20,5000],[13,0],[29,0],[17,0],[14,0],[23,0],[20,21],[20,5800],[33,0],[20,5700],[29,0],[33,0],[12,0],[17,0],[29,0],[21,0],[13,0],[12,0],[15,0],[20,0],[14,0],[19,0],[14,0],[20,6500],[24,0],[33,0],[16,0],[25,0],[21,0,0.4],[30,0],[17,0],[15,0],[12,0],[14,0],[12,0],[24,0],[39,0],[12,0],[27,0],[38,0],[32,0],[24,0],[33,0],[12,0],[25,0],[21,3800],[16,0],[21,3600],[21,13],[29,0,0.4],[20,0],[36,0],[26,0],[12,0],[21,15],[12,0],[12,0],[21,15],[21,0],[20,0],[21,20],[20,0],[14,0],[26,0],[12,0],[24,0],[23,0],[21,0],[22,0],[26,0],[27,0],[22,0],[39,0],[21,4700],[17,0],[12,0],[16,0],[21,20],[28,0],[12,0]];
 
 // ============================================================
 // 外觀
@@ -874,9 +1037,10 @@ const SVG = PALETTE.map((_, i) => {
 <g transform="translate(${cx} ${cy}) scale(${k}) translate(-50 -54)">
 <ellipse cx="27" cy="58" rx="6" ry="3.6" fill="#ff7b9c" opacity=".35"/><ellipse cx="73" cy="58" rx="6" ry="3.6" fill="#ff7b9c" opacity=".35"/>${face(i)}</g></svg>`;
 });
-const TIER_NAMES = ["泡泡草原", "檸檬小鎮", "薄荷森林", "蘇打海灘", "草莓山丘", "雲朵牧場", "彩虹溪谷", "果凍城堡", "星星沙漠", "月光湖畔",
-  "糖霜雪原", "棉花糖島", "珊瑚礁海", "熔岩布丁", "極光峽谷", "泡泡太空站", "銀河遊樂園", "流星花園", "宇宙甜點屋", "泡泡王國"];
-const GOAL_ICON = { score: "🎯", ice: "🧊", stone: "🪨" };
+const TIER_NAMES = ["泡泡草原", "檸檬小鎮", "薄荷森林", "蘇打海灘", "草莓山丘", "雲朵牧場", "彩虹溪谷", "果凍城堡", "星星沙漠", "月光湖畔"];
+const tierCount = () => Math.ceil(MAX_LEVEL / PER_TIER);
+const tierName = t => TIER_NAMES[t] || `第 ${t + 1} 區`;
+const GOAL_ICON = { score: "🎯", ice: "🧊", stone: "🪨", cream: "🍰", syrup: "🍯", choc: "🍫", frost: "❄️" };
 function goalIcon(g) { return g.t === "collect" ? SVG[g.c] : GOAL_ICON[g.t]; }
 
 // ============================================================
@@ -914,10 +1078,10 @@ function checkMilestones() {
     save.claimed.score++;
     msgs.push(`🏆 總分突破 ${(save.claimed.score * SCORE_STEP).toLocaleString()} 分！寶箱：${giveItems(1, 1)}`);
   }
-  for (let t = 0; t < 20; t++) {
+  for (let t = 0; t < tierCount(); t++) {
     if (save.claimed.tiers[t]) continue;
     let sum = 0; for (let n = t * PER_TIER + 1; n <= (t + 1) * PER_TIER; n++) sum += save.stars[n] || 0;
-    if (sum >= PER_TIER * 3) { save.claimed.tiers[t] = 1; msgs.push(`👑 ${TIER_NAMES[t]} 全部三星！大寶箱：${giveItems(2)}`); }
+    if (sum >= PER_TIER * 3) { save.claimed.tiers[t] = 1; msgs.push(`👑 ${tierName(t)} 全部三星！大寶箱：${giveItems(2)}`); }
   }
   return msgs;
 }
@@ -1014,6 +1178,9 @@ const sfx = {
   plane: S_(t => { noiseV(t, .4, .14, { freq: 700, to: 2600, q: 3 }); voice("sine", mtof(91), t + .42, .35, .14, { rev: .5 }); voice("sine", mtof(96), t + .46, .3, .07, { rev: .5 }); }),
   ice: S_(t => { noiseV(t, .07, .22, { type: "highpass", freq: 3000 }); voice("sine", 2600, t, .05, .06, { slide: .7 }); noiseV(t + .04, .05, .12, { type: "highpass", freq: 5000 }); }),
   stone: S_(t => { voice("sine", 150, t, .16, .4, { slide: .45 }); noiseV(t, .1, .22, { type: "lowpass", freq: 700 }); }),
+  cream: S_(t => { noiseV(t, .16, .2, { type: "lowpass", freq: 900, to: 300 }); voice("sine", 330, t, .14, .12, { slide: .6 }); }),
+  chocGrow: S_(t => { voice("sine", 200, t, .25, .25, { slide: .6 }); noiseV(t, .2, .12, { type: "lowpass", freq: 500 }); }),
+  syrup: S_(t => { voice("sine", 520, t, .18, .16, { slide: .45 }); voice("sine", 780, t + .08, .1, .08, { slide: 1.4, rev: .3 }); }),
   win: S_(t => {
     [[72, 0], [76, .12], [79, .24], [84, .36], [83, .52], [84, .64]].forEach(([m, d]) => { voice("triangle", mtof(m), t + d, .28, .12, { rev: .4 }); voice("sine", mtof(m + 12), t + d, .2, .04, { rev: .4 }); });
     [60, 64, 67].forEach(m => voice("sine", mtof(m), t + .64, .9, .06, { rev: .4 }));
@@ -1101,9 +1268,10 @@ document.addEventListener("visibilitychange", () => { if (document.hidden) music
 // ============================================================
 const $ = id => document.getElementById(id);
 const sleep = ms => new Promise(r => setTimeout(r, ms));
+let stuckTold = false;
 let spec = null, S = null, cs = 56, moves = 0, usedItem = false, busy = false, selected = null, mode = null, ended = false;
 let stars3 = [0, 0, 0];
-const els = new Map(), tiles = [];
+const els = new Map(), tiles = [], syrs = [];
 
 function setLook(el, b) {
   el.className = "b" + (b.sp ? " sp-" + b.sp : "");
@@ -1135,11 +1303,13 @@ function render() {
 function updateTiles(changed) {
   for (let x = 0; x < S.W; x++) for (let y = 0; y < S.H; y++) {
     const t = tiles[x][y];
-    const cls = "tile " + (S.stone[x][y] ? "stone" + S.stone[x][y] : S.ice[x][y] ? "ice" + S.ice[x][y] : "slot");
+    const cls = "tile " + (S.hole[x][y] ? "hole" : S.stone[x][y] ? "stone" + S.stone[x][y] : S.cream[x][y] ? "cream" + S.cream[x][y] : S.choc[x][y] ? "choc1" : S.ice[x][y] ? "ice" + S.ice[x][y] : "slot");
     if (t.className.replace(" crack", "") !== cls) {
       t.className = cls;
       if (changed) { t.classList.add("crack"); setTimeout(() => t.classList.remove("crack"), 260); }
     }
+    const o = syrs[x][y], sc = "syr" + (S.syrup[x][y] ? " s" + S.syrup[x][y] : S.frost[x][y] ? " f" + S.frost[x][y] : "");
+    if (o.className.replace(" melt", "") !== sc) { o.className = sc; if (changed) { o.classList.add("melt"); setTimeout(() => o.classList.remove("melt"), 420); } }
   }
 }
 function layout() {
@@ -1153,6 +1323,9 @@ function layout() {
     const t = tiles[x][y], m = Math.round(cs * .02);
     t.style.left = (x * cs + m) + "px"; t.style.top = ((spec.H - 1 - y) * cs + m) + "px";
     t.style.width = t.style.height = (cs - 2 * m) + "px";
+    const o = syrs[x][y], m2 = Math.round(cs * .04);
+    o.style.left = (x * cs + m2) + "px"; o.style.top = ((spec.H - 1 - y) * cs + m2) + "px";
+    o.style.width = o.style.height = (cs - 2 * m2) + "px";
   }
   for (const el of els.values()) { el.style.width = el.style.height = cs + "px"; el.style.padding = Math.round(cs * .05) + "px"; el.style.transition = "none"; }
   render();
@@ -1220,14 +1393,19 @@ function goalText(g) {
   if (g.t === "score") return `得到 ${g.n} 分`;
   if (g.t === "collect") return `收集${COLOR_NAMES[g.c]}色泡泡 ${g.n} 顆`;
   if (g.t === "ice") return "打破所有冰塊（冰塊上的泡泡消掉才會破）";
+  if (g.t === "cream") return "清掉所有奶油（在旁邊消除或用特殊泡泡炸，厚的要打好幾次）";
+  if (g.t === "syrup") return "融化所有糖漿（被黏住的泡泡不能移動，讓它參與連線或被炸到就會融化）";
+  if (g.t === "choc") return "清掉所有巧克力（在旁邊消除就能打掉。小心：這一步沒打到巧克力，它就會長大！）";
+  if (g.t === "frost") return "敲碎所有糖霜（被包住的泡泡看不見顏色、不能移動，在旁邊消除就能敲開）";
   return "打破所有石頭（在石頭旁邊消除，或用特殊泡泡炸）";
 }
 function previewLevel(n) {
   const sp = levelSpec(n, CAL);
   const st = save.stars[n] || 0;
-  const gp = sp.goals.map(g => ({ ...g, left: g.t === "ice" ? sp.ice.flat().reduce((a, b) => a + b, 0) : g.t === "stone" ? sp.stone.flat().reduce((a, b) => a + b, 0) : g.n }));
+  const sum = gr => gr.flat().reduce((a, b) => a + b, 0);
+  const gp = sp.goals.map(g => ({ ...g, left: ["ice", "stone", "cream", "syrup", "choc", "frost"].includes(g.t) ? sum(sp[g.t]) : g.n }));
   modal(`<h3>第 ${n} 關</h3>
-    <div class="goal-desc">${TIER_NAMES[sp.tier]}・${sp.moves} 步${st ? "・" + "★".repeat(st) : ""}</div>
+    <div class="goal-desc">${tierName(sp.tier)}・${sp.moves} 步${st ? "・" + "★".repeat(st) : ""}</div>
     <div class="goal-list">${goalsHtml(gp, true)}</div>
     ${sp.goals.map(g => `<p style="margin:2px 0;font-size:14px">${goalText(g)}</p>`).join("")}
     <div class="btns"><button class="btn pri" data-a="go">開始！</button><button class="btn" data-a="x">返回</button></div>`,
@@ -1236,14 +1414,17 @@ function previewLevel(n) {
 function startLevel(n) {
   spec = levelSpec(n, CAL);
   S = newState(spec, (Date.now() ^ (n * 7919)) >>> 0);
-  moves = spec.moves; usedItem = false; busy = false; selected = null; mode = null; ended = false; lastGoals = "";
+  moves = spec.moves; usedItem = false; busy = false; stuckTold = false; selected = null; mode = null; ended = false; lastGoals = "";
   stars3 = starThresholds();
   for (const el of els.values()) el.remove(); els.clear();
-  $("board").innerHTML = ""; tiles.length = 0;
-  for (let x = 0; x < spec.W; x++) { tiles.push([]); for (let y = 0; y < spec.H; y++) { const t = document.createElement("div"); t.className = "tile slot"; $("board").appendChild(t); tiles[x].push(t); } }
+  $("board").innerHTML = ""; tiles.length = 0; syrs.length = 0;
+  for (let x = 0; x < spec.W; x++) { tiles.push([]); syrs.push([]); for (let y = 0; y < spec.H; y++) {
+    const t = document.createElement("div"); t.className = "tile slot"; $("board").appendChild(t); tiles[x].push(t);
+    const o = document.createElement("div"); o.className = "syr"; $("board").appendChild(o); syrs[x].push(o);
+  } }
   $("gBar").innerHTML = '<div class="fill" id="gFill"></div>' + [0, 1, 2].map(i => `<span class="mk" style="left:${Math.min(97, stars3[i] / stars3[2] * 100)}%">★</span>`).join("");
   $("gLevel").textContent = `第 ${n} 關`;
-  $("gTier").textContent = TIER_NAMES[spec.tier];
+  $("gTier").textContent = `${tierName(spec.tier)}・${SHAPE_NAMES[spec.shape] || ""}場地`;
   hideBanner();
   show("game");
   layout(); updateTiles(false);
@@ -1282,6 +1463,11 @@ $("board").addEventListener("pointerdown", e => {
   const b = S.cell[x][y];
   if (mode === "bomb") { if (b && b.c >= 0) useBomb(b.c); return; }
   if (!b) { clearSel(); return; }
+  if (S.syrup[x][y] || S.frost[x][y]) {
+    const el = els.get(b.id); el.classList.remove("stuck"); el.offsetHeight; el.classList.add("stuck"); sfx.bad();
+    if (!stuckTold) { stuckTold = true; banner(S.frost[x][y] ? "這顆被糖霜包住了！在它旁邊消除，就能把糖霜敲開" : "這顆被糖漿黏住了！讓它參與連線、或用特殊泡泡炸它，糖漿就會融化", 3200); }
+    return;
+  }
   drag = { x, y, px: e.clientX, py: e.clientY, moved: false };
   try { $("board").setPointerCapture(e.pointerId); } catch (_) {}
 });
@@ -1324,11 +1510,30 @@ async function tryMove(a, b) {
   for (const id of [A.id, B.id]) els.get(id).classList.remove("fast");
   moves--; updateHud();
   const s0 = S.score;
+  S.chocHit = false;
   let info = comboPhase(S, a, b);
   if (!info) info = matchPhase(S, [a, b], 1);
   await resolveLoop(info, s0);
+  await spreadChoc();
   busy = false;
   afterMove();
+}
+
+// 巧克力長大的動畫
+async function spreadChoc() {
+  if (goalsDone(S, spec)) return;
+  const r = chocSpread(S);
+  if (!r) return;
+  const el = els.get(r.id);
+  if (el) { el.classList.add("pop"); }
+  sfx.chocGrow();
+  await sleep(180);
+  updateTiles(false); render();
+  const t = tiles[r.x][r.y]; t.classList.add("grow"); setTimeout(() => t.classList.remove("grow"), 500);
+  if (!S.__chocTold) { S.__chocTold = true; banner("巧克力變大了！每一步都要記得打到巧克力，不然它會一直長", 3000); }
+  if (ensureMoves(S)) { centerMsg("洗牌！"); render(); }
+  updateHud();
+  await sleep(300);
 }
 
 // 一輪一輪播放：消除 → 掉落補充 → 再找連線
@@ -1449,6 +1654,10 @@ async function animateClear(info, mult, gained) {
   info.removed.forEach(r => { const el = els.get(r.id); el && (el.classList.remove("hint"), el.classList.add("pop")); });
   if (info.ice.length) sfx.ice();
   if (info.stone.length) sfx.stone();
+  if (info.cream && info.cream.length) sfx.cream();
+  if (info.syrup && info.syrup.length) sfx.syrup();
+  if (info.choc && info.choc.length) sfx.cream();
+  if (info.frost && info.frost.length) sfx.ice();
   updateTiles(true);
   if (info.created.length) sfx.make(); else if (!fx.length) sfx.pop(mult);
   // 分數浮字
@@ -1485,6 +1694,20 @@ function afterMove() {
   updateHud();
   if (goalsDone(S, spec)) return win();
   if (moves <= 0) return lose();
+  if (!validMoves(S).length) return noMoves();
+}
+// 盤面被障礙塞滿，怎麼洗牌都沒有可以走的步
+function noMoves() {
+  ended = true; sfx.lose();
+  const hasItem = save.items.bomb > 0 || save.items.hammer > 0;
+  modal(`<h3>沒有可以走的步了</h3><p>障礙太多，泡泡已經沒辦法交換了。</p>
+    <div class="btns">
+      ${hasItem ? `<button class="btn blue" data-a="item">用道具清出空間</button>` : ""}
+      <button class="btn pri" data-a="retry">重新挑戰</button><button class="btn" data-a="menu">回選關</button>
+    </div>`, a => {
+      if (a === "item") { ended = false; banner("用 💥 全轟炸 或 🔨 槌子 清出空間吧！", 3000); }
+      else if (a === "retry") startLevel(spec.n); else { buildMenu(); show("menu"); }
+    });
 }
 
 // ============================================================
@@ -1524,7 +1747,7 @@ async function useBomb(color) {
   busy = false; afterMove();
 }
 async function useHammer(x, y) {
-  if (!S.cell[x][y] && !S.stone[x][y]) return;
+  if (S.hole[x][y] || (!S.cell[x][y] && !S.stone[x][y] && !S.cream[x][y] && !S.choc[x][y])) return;
   setMode(null); save.items.hammer--; usedItem = true; persist(); busy = true; updateHud();
   const size = cs * 1.8, ccx = x * cs + cs / 2, ccy = (S.H - 1 - y) * cs + cs / 2;
   const h = document.createElement("div"); h.className = "hammer";
@@ -1652,7 +1875,7 @@ async function win() {
     ${rewards.length ? `<div class="reward">獲得道具：${rewards.join(" ")}</div>` : ""}
     ${milestones.map(m => `<div class="reward chest">🎁 ${m}</div>`).join("")}
     <div class="btns">
-      ${n < MAX_LEVEL ? `<button class="btn pri" data-a="next">下一關 ▶</button>` : `<p>🎉 你破完全部 1000 關了！</p>`}
+      ${n < MAX_LEVEL ? `<button class="btn pri" data-a="next">下一關 ▶</button>` : `<p>🎉 你破完目前全部 ${MAX_LEVEL} 關了！新關卡敬請期待～</p>`}
       <button class="btn" data-a="retry">再玩一次</button><button class="btn" data-a="menu">回選關</button>
     </div>`, a => { if (a === "next") previewLevel(n + 1); else if (a === "retry") startLevel(n); else { buildMenu(); show("menu"); } });
   busy = false;
@@ -1690,7 +1913,10 @@ function showHelp() {
   modal(`<h3>怎麼玩</h3>
     <div class="help-row"><span class="h-ic">👆</span><span><b>滑動</b>泡泡（或先點一顆、再點旁邊那顆）交換位置，同色 <b>3 顆以上</b>連成一線就會消掉，上面會補新泡泡。</span></div>
     <div class="help-row"><span class="h-ic">🔷</span><span>每種顏色的泡泡形狀都不一樣（圓形、方形、星星、三角形、菱形、愛心），看形狀也能分辨。</span></div>
-    <div class="help-row"><span class="h-ic">🎯</span><span>在<b>限定步數</b>內完成上方的目標：🎯 分數、收集指定顏色、🧊 打破冰塊、🪨 打破石頭。</span></div>
+    <div class="help-row"><span class="h-ic">🎯</span><span>在<b>限定步數</b>內完成上方的目標：🎯 分數、收集指定顏色、🧊 冰塊、🪨 石頭、🍰 奶油、🍯 糖漿、🍫 巧克力、❄️ 糖霜。</span></div>
+    <div class="help-row"><span class="h-ic">🗺️</span><span>每 5 關會換一種<b>場地形狀</b>，越後面越特別（愛心、甜甜圈、雙島…）。</span></div>
+    <div class="help-row"><span class="h-ic">🍰</span><span><b>奶油</b>在旁邊消除就能打掉一層，厚的要打 2～3 次。<b>🍯 糖漿</b>會黏住泡泡讓它不能動，讓它參與連線或被炸到就會融化。</span></div>
+    <div class="help-row"><span class="h-ic">🍫</span><span><b>巧克力</b>在旁邊消除就能打掉，但這一步<b>沒打到任何巧克力</b>，它就會吃掉旁邊一顆泡泡、越長越多！<b>❄️ 糖霜</b>會把泡泡包起來，看不見顏色也不能動，在旁邊消除就能敲開。</span></div>
     <div class="help-row"><span class="h-ic">🚀</span><span><b>4 連</b>做出火箭泡泡（有條紋），消掉一整排或一整行。</span></div>
     <div class="help-row"><span class="h-ic">💣</span><span><b>L 型或 T 型</b>做出炸彈泡泡（有轉圈虛線），炸掉周圍 3×3。</span></div>
     <div class="help-row"><span class="h-ic">✈️</span><span><b>2×2 正方形</b>做出紙飛機泡泡，會自己飛去敲石頭、打冰塊或消掉要收集的顏色。</span></div>
@@ -1744,15 +1970,15 @@ function buildMenu() {
   const cur = Math.min(save.unlocked, MAX_LEVEL);
   $("continueBtn").textContent = save.unlocked > 1 ? `繼續第 ${cur} 關 ▶` : `開始第 1 關 ▶`;
   const tiers = $("tiers"); tiers.innerHTML = "";
-  for (let t = 0; t < 20; t++) {
+  for (let t = 0; t < tierCount(); t++) {
     const b = document.createElement("button"), locked = t * PER_TIER + 1 > top;
     b.className = "tier" + (t === viewTier ? " on" : "") + (locked ? " locked" : "");
-    b.innerHTML = `<b>${locked ? "🔒 " : ""}${TIER_NAMES[t]}</b>${t * PER_TIER + 1}–${(t + 1) * PER_TIER}`;
+    b.innerHTML = `<b>${locked ? "🔒 " : ""}${tierName(t)}</b>${t * PER_TIER + 1}–${(t + 1) * PER_TIER}`;
     b.onclick = () => { sfx.click(); viewTier = t; buildMenu(); };
     tiers.appendChild(b);
   }
   const on = tiers.children[viewTier]; on && on.scrollIntoView({ inline: "center", block: "nearest" });
-  $("tierName").textContent = `第 ${viewTier + 1} 區・${TIER_NAMES[viewTier]}`;
+  $("tierName").textContent = `第 ${viewTier + 1} 區・${tierName(viewTier)}`;
   let got = 0; for (let n = viewTier * PER_TIER + 1; n <= (viewTier + 1) * PER_TIER; n++) got += save.stars[n] || 0;
   $("tierInfo").textContent = `⭐ ${got}/150`;
   const box = $("levels"); box.innerHTML = "";
@@ -1768,7 +1994,34 @@ $("continueBtn").onclick = () => { sfx.click(); previewLevel(Math.min(save.unloc
 $("helpBtn").onclick = () => { sfx.click(); showHelp(); };
 $("setBtn").onclick = () => { sfx.click(); showSettings(); };
 $("logoBubbles").innerHTML = [0, 1, 2, 3, 4].map(i => `<div>${SVG[i]}</div>`).join("");
+// ============================================================
+// 關卡包：自動依序載入 pack2.js、pack3.js…（找不到就停止）
+// 以後要增加關卡，只要把新的 pack 檔放在 index.html 旁邊就好
+// ============================================================
+window.registerPack = function (p) {
+  // p = { id, title, from, to, tierNames: [...], cal: [[步數, 目標], ...], setup(api) }
+  if (!p || p.from !== MAX_LEVEL + 1) { console.warn("關卡包順序不對，略過：", p && p.id); return; }
+  for (let i = 0; i < p.cal.length; i++) CAL[p.from - 1 + i] = p.cal[i];
+  (p.tierNames || []).forEach((nm, i) => { TIER_NAMES[Math.floor((p.from - 1) / PER_TIER) + i] = nm; });
+  MAX_LEVEL = p.to;
+  if (typeof p.setup === "function") {
+    try { p.setup({ levelSpec, newState, sfx, GOAL_ICON, SHAPE_NAMES, TIER_NAMES, save }); } catch (e) { console.warn("關卡包設定失敗", e); }
+  }
+  loadedPacks.push(p);
+};
+const loadedPacks = [];
+function loadPacks(i = 2) {
+  if (location.protocol !== "http:" && location.protocol !== "https:") return Promise.resolve();
+  return new Promise(res => {
+    const sc = document.createElement("script");
+    sc.src = `pack${i}.js`;
+    sc.onload = () => { res(loadPacks(i + 1)); };
+    sc.onerror = () => { sc.remove(); res(); };
+    document.head.appendChild(sc);
+  });
+}
 buildMenu();
+loadPacks().then(() => { if (loadedPacks.length) { viewTier = null; buildMenu(); } });
 // 離線快取：第一次打開後，沒有網路也能玩
 if ("serviceWorker" in navigator && location.protocol === "https:") {
   navigator.serviceWorker.register("sw.js").catch(() => {});
